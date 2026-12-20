@@ -56,7 +56,7 @@ enum class FabricType(val label: String) {
 /** Sipariş işlem süreci. Sıra, ekranlardaki zaman çizgisini takip eder. */
 @Serializable
 enum class OrderStatus(val label: String) {
-    RANDEVU("Randevu / Alınacak"),
+    RANDEVU("Alınacak"),
     TESLIM_ALINDI("Teslim Alındı"),
     KONTROL_EDILDI("Kontrol Edildi"),
     YIKAMADA("Yıkamada"),

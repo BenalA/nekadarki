@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
@@ -192,6 +193,7 @@ fun StatTile(
     soft: Color = P.OrangeSoft,
     modifier: Modifier = Modifier,
     highlight: Boolean = false,
+    compact: Boolean = false,
     onClick: (() -> Unit)? = null,
 ) {
     Card(
@@ -200,6 +202,15 @@ fun StatTile(
         colors = CardDefaults.cardColors(containerColor = if (highlight) P.Orange else P.Card),
         border = BorderStroke(1.dp, if (highlight) P.Orange else P.Line),
     ) {
+        if (compact) {
+            // Dar alanlar (üçlü satır) için: ikon üstte, yazı kesilmeden alta.
+            Column(Modifier.padding(10.dp)) {
+                Icon(icon, null, tint = if (highlight) Color.White else tint, modifier = Modifier.size(22.dp))
+                Text(label, fontSize = 12.sp, color = if (highlight) Color.White else P.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(value, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = if (highlight) Color.White else P.Text, maxLines = 1)
+            }
+            return@Card
+        }
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(36.dp).clip(CircleShape).background(if (highlight) Color.White.copy(alpha = 0.2f) else soft), contentAlignment = Alignment.Center) {
                 Icon(icon, null, tint = if (highlight) Color.White else tint, modifier = Modifier.size(20.dp))
@@ -258,7 +269,7 @@ fun ListRow(
         }
         Column(Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (subtitle != null) Text(subtitle, color = P.Muted, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (subtitle != null) Text(subtitle, color = P.Muted, fontSize = 13.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
         if (trailing != null) trailing() else if (onClick != null) Icon(Icons.Default.ChevronRight, null, tint = P.Grey)
     }
@@ -400,7 +411,11 @@ fun Field(
     val ph: (@Composable () -> Unit)? = placeholder?.let { p -> @Composable { Text(p) } }
     val sx: (@Composable () -> Unit)? = suffix?.let { p -> @Composable { Text(p) } }
     val counter: (@Composable () -> Unit)? =
-        if (maxLength != null && !singleLine) @Composable { Text("${value.length}/$maxLength") } else null
+        if (maxLength != null && !singleLine) {
+            { Text("${value.length}/$maxLength") }
+        } else {
+            null
+        }
     OutlinedTextField(
         value = value,
         onValueChange = { if (maxLength == null || it.length <= maxLength) onChange(it) },
@@ -478,6 +493,30 @@ fun <T> Segmented(options: List<T>, selected: T?, text: (T) -> String, onSelect:
     }
 }
 
+/** Çoklu seçim düğmeleri (ör. hayvan türü). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun <T> MultiSegmented(options: List<T>, selected: Set<T>, text: (T) -> String, onToggle: (T) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.forEach { o ->
+            val on = o in selected
+            Row(
+                Modifier.clip(RoundedCornerShape(12.dp))
+                    .background(if (on) P.OrangeSoft else P.Card)
+                    .border(1.dp, if (on) P.Orange else P.Line, RoundedCornerShape(12.dp))
+                    .clickable { onToggle(o) }
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (on) {
+                    Icon(Icons.Default.CheckCircle, null, tint = P.Orange, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+                }
+                Text(text(o), color = P.Text, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }
+}
+
 @Composable
 fun Progress(done: Int, total: Int, label: String) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -507,14 +546,15 @@ fun Empty(text: String) {
 // ---------------------------------------------------------------------------
 
 @Composable
-fun PhotoThumb(path: String?, size: Dp = 72.dp, onClick: (() -> Unit)? = null) {
+fun PhotoThumb(path: String?, size: Dp = 72.dp, placeholder: ImageVector = Icons.Default.Image, onClick: (() -> Unit)? = null) {
     val bmp = remember(path) { path?.let { runCatching { BitmapFactory.decodeFile(it)?.asImageBitmap() }.getOrNull() } }
     Box(
         Modifier.size(size).clip(RoundedCornerShape(10.dp)).background(P.GreySoft).let { if (onClick != null) it.clickable(onClick = onClick) else it },
         contentAlignment = Alignment.Center,
     ) {
         if (bmp != null) Image(bmp, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-        else Icon(Icons.Default.AddAPhoto, null, tint = P.Grey)
+        // "Fotoğraf ekle" ikonu yalnızca dokunulabilen alanlarda gösterilir; diğerlerinde nötr ikon.
+        else Icon(if (onClick != null) Icons.Default.AddAPhoto else placeholder, null, tint = P.Grey, modifier = Modifier.size(size * 0.42f))
     }
 }
 

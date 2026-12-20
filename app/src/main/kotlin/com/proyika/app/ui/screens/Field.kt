@@ -394,7 +394,8 @@ fun BuildingScreen(buildingId: String, go: (String) -> Unit, onBack: () -> Unit)
             SectionCard {
                 Text("${active.size} Daire • ${active.sumOf { Pricing.carpetCount(it.items) }} Halı", fontWeight = FontWeight.Bold)
                 val alinacak = active.filter { it.status == OrderStatus.RANDEVU }.map { it.id }.toSet()
-                CheckRow("Tümünü seç (alınacaklar)", alinacak.isNotEmpty() && selected.containsAll(alinacak)) { on -> selected = if (on) alinacak else emptySet() }
+                if (alinacak.isNotEmpty()) CheckRow("Tümünü seç (alınacaklar)", selected.containsAll(alinacak)) { on -> selected = if (on) alinacak else emptySet() }
+                else Text("Alınacak daire yok.", color = P.Muted, fontSize = 13.sp)
             }
         }
         orders.forEach { o ->
@@ -483,25 +484,34 @@ fun AlarmsScreen(go: (String) -> Unit, onBack: () -> Unit) {
     Screen("Bekleyen İş Alarmı", onBack, bottomBar = { BottomActions { PrimaryButton("Uyarı Sürelerini Ayarla", Icons.Default.Settings) { settings = true } } }) {
         item { Segmented(listOf<Operations.Priority?>(null) + Operations.Priority.entries, priority, { it?.let { p -> "Öncelik: ${p.label}" } ?: "Tümü (${alarms.size})" }) { priority = it } }
         if (list.isEmpty()) item { Note("Bekleyen veya geciken iş yok.", NoteKind.OK) }
-        list.forEach { a ->
-            item {
+        // Aynı siparişin birden çok uyarısı tek kartta toplanır.
+        list.groupBy { it.order.id }.values.forEach { group ->
+            val a = group.first()
+            item(key = a.order.id) {
                 val c = d.customer(a.order.customerId)
                 SectionCard(onClick = { go(Routes.order(a.order.id)) }) {
                     Text("#${a.order.code} • ${c?.name ?: ""}", fontWeight = FontWeight.Bold)
-                    Text(a.reason, color = if (a.priority == Operations.Priority.YUKSEK) P.Red else P.Amber, fontSize = 13.sp)
+                    group.forEach { g ->
+                        Text(g.reason, color = if (g.priority == Operations.Priority.YUKSEK) P.Red else P.Amber, fontSize = 13.sp)
+                    }
                     Text("Planlanan teslim: ${a.order.delivery?.let { "${Format.date(it.date)} ${TimeSlot.hm(it.startMin)}" } ?: "—"}", color = P.Muted, fontSize = 13.sp)
-                    PrimaryButton(a.action.label, when (a.action) {
-                        Operations.AlarmAction.SORUMLU_ATA -> Icons.Default.PersonAdd
-                        Operations.AlarmAction.MUSTERIYI_ARA -> Icons.Default.Call
-                        Operations.AlarmAction.TALEBI_GOR -> Icons.Default.Description
-                        Operations.AlarmAction.SIPARISI_AC -> Icons.Default.OpenInNew
-                    }) {
-                        when (a.action) {
-                            Operations.AlarmAction.SORUMLU_ATA -> assignFor = a.order
-                            Operations.AlarmAction.MUSTERIYI_ARA -> c?.let { Device.call(context, it.phone) }
-                            Operations.AlarmAction.TALEBI_GOR -> go(Routes.extras(a.order.id))
-                            Operations.AlarmAction.SIPARISI_AC -> go(Routes.order(a.order.id))
+                    group.map { it.action }.distinct().forEachIndexed { i, action ->
+                        val icon = when (action) {
+                            Operations.AlarmAction.SORUMLU_ATA -> Icons.Default.PersonAdd
+                            Operations.AlarmAction.MUSTERIYI_ARA -> Icons.Default.Call
+                            Operations.AlarmAction.TALEBI_GOR -> Icons.Default.Description
+                            Operations.AlarmAction.SIPARISI_AC -> Icons.Default.OpenInNew
                         }
+                        val run = {
+                            when (action) {
+                                Operations.AlarmAction.SORUMLU_ATA -> assignFor = a.order
+                                Operations.AlarmAction.MUSTERIYI_ARA -> c?.let { Device.call(context, it.phone) }
+                                Operations.AlarmAction.TALEBI_GOR -> go(Routes.extras(a.order.id))
+                                Operations.AlarmAction.SIPARISI_AC -> go(Routes.order(a.order.id))
+                            }
+                            Unit
+                        }
+                        if (i == 0) PrimaryButton(action.label, icon) { run() } else SecondaryButton(action.label, icon) { run() }
                     }
                 }
             }

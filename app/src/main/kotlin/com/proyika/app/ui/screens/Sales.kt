@@ -157,6 +157,13 @@ fun QuoteEditScreen(quoteId: String?, go: (String) -> Unit, onBack: () -> Unit) 
                 if (q.lines.isEmpty()) Empty("Kalem ekleyin.")
                 q.lines.forEach { l ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        // İsteğe bağlı kalem: müşterinin seçimine göre teklife dahil edilir/çıkarılır.
+                        if (l.optional) Checkbox(
+                            checked = l.selected,
+                            onCheckedChange = { sel -> q = q.copy(lines = q.lines.map { if (it.id == l.id) it.copy(selected = sel) else it }) },
+                            enabled = editable,
+                            colors = CheckboxDefaults.colors(checkedColor = P.Orange),
+                        )
                         Column(Modifier.weight(1f)) {
                             Text(l.name + if (l.optional) " (isteğe bağlı)" else "", fontWeight = FontWeight.SemiBold)
                             Text("${Format.number(l.quantity)} ${l.unit.label} × ${Format.money(l.unitPrice)}${if (l.detail.isNotBlank()) " • ${l.detail}" else ""}", color = P.Muted, fontSize = 13.sp)

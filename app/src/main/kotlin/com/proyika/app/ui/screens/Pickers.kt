@@ -30,9 +30,18 @@ val standardSlots: List<Pair<Int, Int>> = listOf(
 
 /** Önümüzdeki günlerden tarih seçimi. */
 @Composable
-fun DateChips(selected: LocalDate?, from: LocalDate, days: Int = 14, onSelect: (LocalDate) -> Unit) {
+fun DateChips(
+    selected: LocalDate?,
+    from: LocalDate,
+    days: Int = 14,
+    backwards: Boolean = false,
+    onSelect: (LocalDate) -> Unit,
+) {
+    // "Bugün/Yarın/Dün" her zaman gerçek bugüne göre yazılır (listenin ilk gününe göre değil).
+    val today = LocalDate.now(Format.zone)
+    val dates = (0 until days).map { if (backwards) from.minusDays(it.toLong()) else from.plusDays(it.toLong()) }
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items((0 until days).map { from.plusDays(it.toLong()) }) { d ->
+        items(dates) { d ->
             val on = d == selected
             Column(
                 Modifier.clip(RoundedCornerShape(12.dp)).background(if (on) P.Orange else P.Card)
@@ -41,7 +50,7 @@ fun DateChips(selected: LocalDate?, from: LocalDate, days: Int = 14, onSelect: (
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    when (d) { from -> "Bugün"; from.plusDays(1) -> "Yarın"; else -> Format.shortDay(d) },
+                    when (d) { today -> "Bugün"; today.plusDays(1) -> "Yarın"; today.minusDays(1) -> "Dün"; else -> Format.shortDay(d) },
                     fontSize = 12.sp, color = if (on) Color.White else P.Muted,
                 )
                 Text("${d.dayOfMonth}", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = if (on) Color.White else P.Text)

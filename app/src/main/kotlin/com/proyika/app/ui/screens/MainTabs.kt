@@ -164,9 +164,9 @@ fun OrdersScreen(go: (String) -> Unit) {
         item { Field("Sipariş veya müşteri ara", query, { query = it }) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatTile("Alınacak", "${d.orders.count(OrderFilter.ALINACAK.match)}", Icons.Default.LocalShipping, P.Blue, P.BlueSoft, Modifier.weight(1f)) { filter = OrderFilter.ALINACAK }
-                StatTile("Yıkamada", "${d.orders.count(OrderFilter.YIKAMADA.match)}", Icons.Default.WaterDrop, modifier = Modifier.weight(1f), highlight = filter == OrderFilter.YIKAMADA) { filter = OrderFilter.YIKAMADA }
-                StatTile("Hazır", "${d.orders.count(OrderFilter.HAZIR.match)}", Icons.Default.CheckCircle, P.Green, P.GreenSoft, Modifier.weight(1f)) { filter = OrderFilter.HAZIR }
+                StatTile("Alınacak", "${d.orders.count(OrderFilter.ALINACAK.match)}", Icons.Default.LocalShipping, P.Blue, P.BlueSoft, Modifier.weight(1f), highlight = filter == OrderFilter.ALINACAK, compact = true) { filter = OrderFilter.ALINACAK }
+                StatTile("Yıkamada", "${d.orders.count(OrderFilter.YIKAMADA.match)}", Icons.Default.WaterDrop, modifier = Modifier.weight(1f), highlight = filter == OrderFilter.YIKAMADA, compact = true) { filter = OrderFilter.YIKAMADA }
+                StatTile("Hazır", "${d.orders.count(OrderFilter.HAZIR.match)}", Icons.Default.CheckCircle, P.Green, P.GreenSoft, Modifier.weight(1f), highlight = filter == OrderFilter.HAZIR, compact = true) { filter = OrderFilter.HAZIR }
             }
         }
         item { Segmented(OrderFilter.entries, filter, { it.label }) { filter = it } }
@@ -183,7 +183,7 @@ fun OrderCard(d: AppData, o: Order, onClick: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(52.dp)) {
                 val photo = d.pieces.firstOrNull { it.orderId == o.id && it.photo != null }?.photo
-                PhotoThumb(photo, 52.dp)
+                PhotoThumb(photo, 52.dp, kindIcon(o))
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {

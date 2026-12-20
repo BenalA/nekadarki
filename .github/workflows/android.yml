@@ -26,6 +26,15 @@ jobs:
       - name: Debug APK derle
         run: ./gradlew --no-daemon :app:assembleDebug
 
+      - name: Ekran görüntüleri (Roborazzi)
+        run: ./gradlew --no-daemon :app:recordRoborazziDebug
+
+      - name: Ekran görüntülerini yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekran-goruntuleri
+          path: app/build/outputs/roborazzi/*.png
+
       - name: APK'yı yükle
         uses: actions/upload-artifact@v4
         with:

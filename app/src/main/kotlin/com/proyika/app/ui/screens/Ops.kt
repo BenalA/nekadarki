@@ -45,7 +45,7 @@ fun StockScreen(onBack: () -> Unit) {
                         }
                         if (m.isLow) Badge("Azaldı", P.Amber, P.AmberSoft, Icons.Default.Warning) else Badge("Yeterli", P.Green, P.GreenSoft, Icons.Default.Check)
                     }
-                    ListRow("Giriş / Çıkış", m.movements.lastOrNull()?.let { "Son: ${Format.dateTime(it.at)} • ${if (it.quantity >= 0) "+" else ""}${Format.number(it.quantity)} ${it.note}" }, Icons.Default.SwapVert, onClick = { moveFor = m })
+                    ListRow("Giriş / Çıkış", m.movements.lastOrNull()?.let { "Son: ${Format.dateTime(it.at)} • ${if (it.quantity >= 0) "+" else "−"}${Format.number(kotlin.math.abs(it.quantity))} ${m.unit} ${it.note.lowercase()}" }, Icons.Default.SwapVert, onClick = { moveFor = m })
                 }
             }
         }
@@ -210,7 +210,7 @@ fun PrepScreen(orderId: String, onBack: () -> Unit) {
                 Badge("İşletmenin hizmet şablonundan", P.Orange, P.OrangeSoft, Icons.Default.Description)
                 Progress(st.readyCount, st.required.size, "Gerekli Ekipmanlar • ${st.readyCount}/${st.required.size} kalem hazır")
                 st.required.forEach { e ->
-                    CheckRow(e.name, e.id in prep.loaded, "${e.location}${if (!e.inStock) " • Stokta yok" else ""}") { on ->
+                    CheckRow(e.name, e.id in prep.loaded, listOf(e.location.takeIf { it.isNotBlank() && it != "—" }, "Stokta yok".takeIf { !e.inStock }).filterNotNull().joinToString(" • ").ifBlank { null }) { on ->
                         savePrep(prep.copy(loaded = if (on) prep.loaded + e.id else prep.loaded - e.id))
                     }
                 }
@@ -229,7 +229,7 @@ fun PrepScreen(orderId: String, onBack: () -> Unit) {
                     Note("Bu cihaz çıkış saatine yetişmiyor.", NoteKind.ERROR)
                     issue.alternative?.let { alt ->
                         Text("${alt.name} • ${alt.status.label} • Kullanıma uygun", color = P.Green)
-                        PrimaryButton("${alt.name.takeLast(10)} İçin Ayır", Icons.Default.EventAvailable) { savePrep(prep.copy(reservedMachineId = alt.id)) }
+                        PrimaryButton("${alt.name.substringAfterLast("Makinesi ").let { "Makine $it" }} için ayır", Icons.Default.EventAvailable) { savePrep(prep.copy(reservedMachineId = alt.id)) }
                     } ?: Text("Uygun alternatif cihaz yok.", color = P.Red)
                 }
             }
@@ -300,7 +300,7 @@ fun PetScreen(orderId: String, onBack: () -> Unit) {
                     Segmented(PetPresence.entries, pet.presence, { it.label }) { savePet(pet.copy(presence = it)) }
                     if (pet.presence == PetPresence.VAR) {
                         Text("Hayvan Türü", fontWeight = FontWeight.SemiBold)
-                        Segmented(PetSpecies.entries, null, { (if (it in pet.species) "✓ " else "") + it.label }) { sp -> savePet(pet.copy(species = if (sp in pet.species) pet.species - sp else pet.species + sp)) }
+                        MultiSegmented(PetSpecies.entries, pet.species, { it.label }) { sp -> savePet(pet.copy(species = if (sp in pet.species) pet.species - sp else pet.species + sp)) }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Select("Hayvan sayısı", pet.count.coerceAtLeast(1), (1..6).toList(), { "$it" }, Modifier.weight(1f)) { savePet(pet.copy(count = it)) }
                             Select("Tüy yoğunluğu", pet.furDensity ?: FurDensity.ORTA, FurDensity.entries, { it.label }, Modifier.weight(1f)) { savePet(pet.copy(furDensity = it)) }

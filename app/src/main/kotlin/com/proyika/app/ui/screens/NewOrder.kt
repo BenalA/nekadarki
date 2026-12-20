@@ -201,6 +201,9 @@ fun NewOrderScreen(presetCustomerId: String?, onBack: () -> Unit, onCreated: (St
                     }
                 }
                 if (conflict != null) item { Note("Seçilen randevu başka bir işle çakışıyor.", NoteKind.WARN) }
+                if (pickup == null && mode != DeliveryMode.SUBEYE_GETIRIR) item {
+                    Note("Alım randevusu seçilmedi. Sipariş kaydedilir ama gün planında görünmez; 1. adımdan tarih ve saat seçebilirsiniz.", NoteKind.WARN, "Randevu yok")
+                }
             }
         }
     }

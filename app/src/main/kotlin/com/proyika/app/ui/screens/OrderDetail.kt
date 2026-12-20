@@ -79,7 +79,7 @@ fun OrderDetailScreen(orderId: String, go: (String) -> Unit, onBack: () -> Unit)
         item {
             SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    PhotoThumb(pieces.firstOrNull { it.photo != null }?.photo ?: o.items.flatMap { it.photos }.firstOrNull(), 64.dp)
+                    PhotoThumb(pieces.firstOrNull { it.photo != null }?.photo ?: o.items.flatMap { it.photos }.firstOrNull(), 64.dp, kindIcon(o))
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(c?.name ?: "—", style = MaterialTheme.typography.titleLarge)
@@ -111,7 +111,7 @@ fun OrderDetailScreen(orderId: String, go: (String) -> Unit, onBack: () -> Unit)
                             contentAlignment = Alignment.Center,
                         ) { if (done && !currentStep) Icon(Icons.Default.Check, null, tint = Color.White, modifier = Modifier.size(14.dp)) }
                         Spacer(Modifier.width(10.dp))
-                        Text(st.label, fontWeight = if (currentStep) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.weight(1f))
+                        Text(if (st == OrderStatus.RANDEVU) "Sipariş Alındı" else st.label, fontWeight = if (currentStep) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.weight(1f))
                         Text(ev?.let { Format.dateTime(it.at) } ?: "—", color = P.Muted, fontSize = 12.sp)
                         if (ev?.by?.isNotBlank() == true) Text("  ${ev.by}", color = P.Muted, fontSize = 12.sp)
                     }
@@ -280,7 +280,7 @@ fun PaymentScreen(orderId: String, onBack: () -> Unit) {
                 Text("Ödeme Yöntemi", fontWeight = FontWeight.SemiBold)
                 Segmented(PaymentMethod.entries, method, { it.label }) { method = it }
                 Text("Tarih", fontWeight = FontWeight.SemiBold)
-                DateChips(date, s.today.minusDays(6), 8) { date = it }
+                DateChips(date, s.today, 8, backwards = true) { date = it }
                 Field("Açıklama", note, { note = it }, placeholder = "Kısmi ödeme alındı")
             }
         }
@@ -323,7 +323,7 @@ fun ExtrasScreen(orderId: String, onBack: () -> Unit) {
             item(key = x.id) {
                 SectionCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        PhotoThumb(x.photo, 64.dp)
+                        PhotoThumb(x.photo, 64.dp, Icons.Default.Build)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(x.name, fontWeight = FontWeight.Bold)
@@ -461,6 +461,7 @@ fun DeliveryVerifyScreen(orderId: String, onBack: () -> Unit) {
                         }
                     }
                 }
+                if (o.status.ordinal < OrderStatus.TESLIMATA_HAZIR.ordinal) Note("Sipariş henüz \"Teslimata Hazır\" değil (${o.status.label}). Teslimattan önce kalite kontrol ve paketlemeyi tamamlayın.", NoteKind.WARN)
                 if (!v.canComplete) Note("Tüm parçalar taranmadan teslimat tamamlanamaz. Eksik parça varsa teslimat kapanmaz.", NoteKind.WARN, "${v.missing.firstOrNull()?.code ?: "Parça"} bekleniyor")
                 message?.let { Note(it.first, it.second) }
             }

@@ -132,6 +132,7 @@ fun FeedbackScreen(orderId: String, onBack: () -> Unit) {
         }
     }) {
         if (done) item { Note("Talebiniz sipariş kaydınızla birlikte incelenir.", NoteKind.OK, "Kaydedildi") }
+        if (o.status != OrderStatus.TESLIM_EDILDI) item { Note("Bu sipariş henüz teslim edilmedi (${o.status.label}). Değerlendirme normalde teslimattan sonra istenir.", NoteKind.INFO) }
         item {
             SectionCard("Hizmetiniz nasıl geçti?", Icons.Default.Star) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -139,10 +140,9 @@ fun FeedbackScreen(orderId: String, onBack: () -> Unit) {
                         Icon(if (i <= rating) Icons.Default.Star else Icons.Default.StarBorder, "$i yıldız", tint = P.Orange, modifier = Modifier.size(40.dp).clickable { rating = i })
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SecondaryButton("Memnunum", Icons.Default.SentimentSatisfied, modifier = Modifier.weight(1f), color = if (satisfied == true) P.Orange else P.Text) { satisfied = true }
-                    SecondaryButton("Destek İstiyorum", Icons.Default.SupportAgent, modifier = Modifier.weight(1f), color = if (satisfied == false) P.Orange else P.Text) { satisfied = false }
-                }
+                // Dar ekranda "Destek İstiyorum" iki satıra kaymasın diye alt alta.
+                SecondaryButton("Memnunum", Icons.Default.SentimentSatisfied, color = if (satisfied == true) P.Orange else P.Text) { satisfied = true }
+                SecondaryButton("Destek İstiyorum", Icons.Default.SupportAgent, color = if (satisfied == false) P.Orange else P.Text) { satisfied = false }
             }
         }
         if (satisfied == false) item {

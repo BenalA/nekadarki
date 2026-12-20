@@ -1,6 +1,11 @@
 package com.proyika.app.ui.screens
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Chair
+import androidx.compose.material.icons.filled.Texture
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.proyika.core.ItemKind
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.proyika.app.LocalStore
@@ -45,3 +50,7 @@ fun trackingMessage(d: AppData, o: Order): String {
     return "Merhaba $name, ${o.code} numaralı siparişinizin durumu: ${o.status.label}.$delivery\n" +
         "Takip: ${d.settings.trackingBaseUrl}${o.code}\n— ${d.settings.businessName}"
 }
+
+/** Fotoğrafı olmayan sipariş için kalem türüne göre ikon. */
+fun kindIcon(o: Order): ImageVector =
+    if (o.items.any { it.kind == ItemKind.HALI }) Icons.Default.Texture else Icons.Default.Chair

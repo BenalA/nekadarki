@@ -39,5 +39,8 @@ Durum: ✅ yapıldı • 🟡 kısmen / basit sürüm • ❌ yok
 
 ## Doğrulama durumu
 
-- `core` modülü: 20 birim testi (fiyat, bakiye, fason, hatırlatma, sesle sipariş, ölçüm, vefa, ekipman, alarm) geçiyor.
-- `app` modülü: GitHub Actions üzerinde derleniyor. Henüz gerçek cihazda kullanıcı testi yapılmadı.
+- `core` modülü: birim testleri (fiyat, bakiye, fason, hatırlatma, sesle sipariş, ölçüm, vefa, ekipman, alarm) geçiyor.
+- `app` modülü derleniyor; debug APK üretiliyor.
+- 49 ekran örnek veriyle Robolectric/Roborazzi ile çizilip tek tek incelendi (`./gradlew :app:recordRoborazziDebug`,
+  çıktılar `app/build/outputs/roborazzi/`). Bulunan arayüz hataları düzeltildi.
+- Gerçek cihazda kullanıcı testi henüz yapılmadı (kamera, ses tanıma, kod tarama, WhatsApp, yazdırma cihaz gerektirir).
