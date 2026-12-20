@@ -1,0 +1,1996 @@
+PROYIKA — TOPLU PROJE BİLGİLERİ
+Hazırlanma: 11 Kasım 2026
+
+KAPSAM
+22 Proyika görseli ve 2 bağlantılı fason takip görseli.
+Ekranlardaki isimler, tutarlar, tarihler, ölçüler ve fiyatlar örnektir.
+
+PROJE NOTLARI
+
+1. Proyika; halı ve koltuk yıkama işleri için telefon öncelikli sipariş, müşteri, operasyon ve tahsilat yönetimi uygulaması olarak tasarlandı. Yönetim panelleri de hazırlandı. Bunlar geliştirme ve tasarım referanslarıdır; çalışan yazılım teslimi değildir.
+
+2. Fotoğrafla hesaplama: Halı fotoğrafından ölçü ve tür tahmini, koltuk fotoğrafından kişi/oturum sayısı ve otomatik fiyat hesabı istendi. Sistem tahmin eder, kullanıcı doğrular. Halıda ölçek referansı, koltukta gerektiğinde ek fotoğraf düşünülmüştü. Lif içeriği fotoğraftan kesin belirlenmez; bakım etiketi kontrol edilir.
+
+3. Halı pasaportu: Her parça için ayrı kod, müşteri, sipariş, tür, ölçü, alan, renk, fotoğraf ve geçmiş. Teslim almada eski leke, yırtık ve saçak aşınması kaydı; teslimatta parçaların tek tek taranıp doğrulanması.
+
+4. Saha: Sesle sipariş taslağı ve kaydetmeden önce onay; randevu çakışma uyarısı; günlük iş planı; çevrimdışı kayıt ve bağlantı gelince eşitleme, çakışan değişikliklerin incelenmesi.
+
+5. Kalite: Koltuk bakım etiketi, gizli alanda uygunluk/renk testi, mevcut hasar fotoğrafları; halıda kuruma ve paketlemeye uygunluk kontrolü. Geçen süre tek başına kuruluk onayı sayılmıyor. Önce–sonra fotoğrafları ve tanıtım için ayrı izin.
+
+6. Ev yerleşim hafızası: Halının hangi odada olduğu, yönü, oda fotoğrafı; oturum/sırt minderlerinin parça kodlarıyla eşleştirilmesi; teslimatta doğru yerleşimin personelce doğrulanması.
+
+7. Günlük operasyon: Bugünün işleri, yarının teslimatları, onay bekleyen işlemler ve tahsilatlar. Apartmandan toplu alımda her dairenin ayrı hesabı. Müşteriye verilen arama, saat ve teslimat sözlerinin takibi.
+
+8. Araç ve depo: Rotaya göre parça yükleme kontrolü, yanlış/eksik parça uyarısı; raf ve askı konumu ile hareket geçmişi; teslim tarihi yaklaşan veya geciken iş uyarıları.
+
+9. Fiyat ve onay: Kalemli teklif, indirim, geçerlilik süresi; onaylanan teklifin siparişe dönüşmesi. Doğrudan maliyetin altında fiyat için uyarı. Saçak onarımı gibi ek işlemlerde müşteri onayı beklenmesi.
+
+10. Teklif takibi: Müşterinin ek hizmetleri seçebilmesi; bekleyen/onaylanan/reddedilen teklifler. Taslaktaki hatırlatma örneği: 24 saat ve 3 gün sonra, en fazla 2 mesaj, 09.00–18.00. Onay, ret, süre dolumu veya iletişim istememe durumunda takip durur. Bunlar taslak ayarlarıdır.
+
+11. Finans: Hizmet bedeli, tahsil edilen tutar, kısmi ödeme, kalan bakiye, ödeme yöntemleri ve giderler. İş başına fason/yıkama, ulaşım, paketleme ve işçilik payı düşülerek katkı hesabı; sabit gider ve vergi öncesidir, net kâr değildir.
+
+12. Müşteri: Sipariş geçmişi, adresler ve özel notlar. Uygulama indirmeden açılan takip bağlantısında işlem aşaması, teslimat planı ve bakiye. Hizmet sonrasında leke, koku, teslimat ve diğer konular için fotoğraflı destek talebi.
+
+13. Tekrar işlem: İlk sipariş ve parça kaydına bağlı yeniden yıkama; neden, fotoğraf, açıklama, sorumlu, ek iş maliyeti ve müşteriden alınacak ücret.
+
+14. Stok ve bakım: Malzeme giriş/çıkışı, alt stok sınırı ve eksik uyarısı. Makinelerin kullanım durumu, bakım takvimi/geçmişi ve arıza kaydı.
+
+15. Ekipman hazırlığı: İşe özel malzeme listesi, depodaki konum, ortak makinenin hangi ekipte olduğu ve dönüş saati, alternatif cihaz ayırma ve yola çıkmadan eksiklerin tamamlanması.
+
+16. Vefa Kulübü: Eski müşterilere özel avantaj, önceki siparişten kolay tekrar randevu ve tamamlanan/ödenen siparişlerle ödül kazanma. Ekranlardaki indirim, kupon ve fiyatlar örnektir; güncel kampanya olarak kabul edilmez.
+
+17. Hediye hizmet ve bakım cüzdanı: Başkasına temizlik hediye etme, kapsam ve kullanım süresi, alıcının randevu talebi; yıllık paketlerde toplam/kullanılan/kalan hizmet hakları. Haklar tamamlanan hizmetten sonra düşer.
+
+18. Evcil hayvan bilgisi: İlk aşamada var/yok/bilinmiyor; tür, sayı, tüy yoğunluğu, koku/leke, etkilenen alan ve önceki müdahale. Hazırlık ve alışveriş listesi. Hayvan bilgisi tek başına kimyasal veya doz seçtirmez; kumaş etiketi ve üretici uygunluğu kontrol edilir.
+
+19. Fason takip eki: Hangi fabrikaya kaç m² gönderildiği, ne kadarının geri alındığı, fabrikada kalan miktar, sevkiyat, yıkama bedeli, ödenen ve kalan borç. Fabrika/halı türüne göre ayrı fiyat listeleri istendi. 'Fason yıkama takip arayüzü' görseli Protakip’e özellik önerisi olarak hazırlanmıştır; Proyika adlı ana görsellerden ayrı bir bağlantılı çalışmadır.
+
+20. Ek fikirler: Reklamdan tahsilata müşteri kaynağı takibi ve telefon asistanı konuşuldu. Bunlara ait ayrı görsel bulunamadı.
+
+21. Zaman çizgisi: 14–15 Ekim 2026 ana tasarımlar; 25 Ekim 2026 evcil hayvan eki; 5 Kasım 2026 fason tasarımları.
+
+GÖRSEL DOSYA LİSTESİ
+
+01. Proyika halı ve koltuk yönetimi.png
+https://chatgpt.com/library?file_id=libfile_3e57ba4a52b081919488dd6abf3b84e8&account_id=personal
+
+02. PROYİKA mobil sipariş ve fiyatlandırma.png
+https://chatgpt.com/library?file_id=libfile_fd8a9963cf2081918cecbe40ff77cc68&account_id=personal
+
+03. PROYIKA operasyon ve teslimat paneli.png
+https://chatgpt.com/library?file_id=libfile_6f0e542a2dd881919aadb7c7d68af1e5&account_id=personal
+
+04. PROYIKA müşteri ve tahsilat yönetimi.png
+https://chatgpt.com/library?file_id=libfile_003071bdf75c81919f499e8836820540&account_id=personal
+
+05. PROYIKA yönetim paneli: genel bakış.png
+https://chatgpt.com/library?file_id=libfile_ec7f255887648191ade14638e84e0ace&account_id=personal
+
+06. Proyika Sipariş ve Operasyon Paneli.png
+https://chatgpt.com/library?file_id=libfile_45c254d2911481919870bfd86c4abc68&account_id=personal
+
+07. Proyika Finans ve Tahsilat Paneli.png
+https://chatgpt.com/library?file_id=libfile_201f3569ff3c8191aa8dcb20ec17e8d8&account_id=personal
+
+08. Proyika halı takip mobil arayüzü.png
+https://chatgpt.com/library?file_id=libfile_a4ee33927ec48191840020280c4c00aa&account_id=personal
+
+09. Proyika saha operasyonu mobil konsepti.png
+https://chatgpt.com/library?file_id=libfile_7054b4e3b6e08191909a1f3dc91a858c&account_id=personal
+
+10. Proyika: Koltuk ve Halı Kontrol Akışı.png
+https://chatgpt.com/library?file_id=libfile_23eb503658108191b24d9de8274dd13e&account_id=personal
+
+11. Proyika günlük işler ve toplu alım.png
+https://chatgpt.com/library?file_id=libfile_c4307f7e0e608191a11874eb211e737e&account_id=personal
+
+12. Proyika: Araç, depo ve geciken işler.png
+https://chatgpt.com/library?file_id=libfile_5128ea580d988191835f3957c42e023e&account_id=personal
+
+13. Proyika: yeniden işlem, stok ve bakım.png
+https://chatgpt.com/library?file_id=libfile_e0ecb655230081918b53212d819adf0e&account_id=personal
+
+14. PROYIKA ekipman hazırlık akışı.png
+https://chatgpt.com/library?file_id=libfile_cd141897fd2081918f76bf73fea07806&account_id=personal
+
+15. PROYIKA ev yerleşim hafızası.png
+https://chatgpt.com/library?file_id=libfile_8dcf356acf98819194d242d0e4d6ef9a&account_id=personal
+
+16. Proyika halı ölçüm ve fiyatlandırma taslağı.png
+https://chatgpt.com/library?file_id=libfile_9c05b663bb8c8191a0e824d4ca213b43&account_id=personal
+
+17. Proyika teklif ve onay ekranları.png
+https://chatgpt.com/library?file_id=libfile_ba6183d407188191bc233903bd300084&account_id=personal
+
+18. PROYIKA teklif ve otomatik takip.png
+https://chatgpt.com/library?file_id=libfile_bd8b980b4d108191b1ce82e817acab39&account_id=personal
+
+19. Proyika mobil kazanç ve müşteri takibi.png
+https://chatgpt.com/library?file_id=libfile_56a13bbc096c8191a598e9063fe04bc4&account_id=personal
+
+20. PROYIKA Vefa Kulübü mobil uygulama konsepti.png
+https://chatgpt.com/library?file_id=libfile_e14252ae56048191abb49e6ee6f658c4&account_id=personal
+
+21. PROYIKA hediye hizmet ve bakım hakları.png
+https://chatgpt.com/library?file_id=libfile_876479f2336481918b99f160bfc73147&account_id=personal
+
+22. PROYIKA ilk ekranda evcil hayvan seçimi.png
+https://chatgpt.com/library?file_id=libfile_f5bab39e09f48191a904661f7e6e0e4b&account_id=personal
+
+23. Arslanoğlu Temizlik mobil operasyonları.png
+https://chatgpt.com/library?file_id=libfile_0a18b3c0c3408191a5fc022579a08607&account_id=personal
+
+24. Fason yıkama takip arayüzü.png
+https://chatgpt.com/library?file_id=libfile_2ebd101ab958819186bbf932c91851f3&account_id=personal
+
+GÖRSELLERDEN ÇIKARILAN EKRAN METİNLERİ
+Aşağıdaki bölüm otomatik metin okumadır (OCR). Türkçe harfler, sayılar ve simgelerde okuma hataları olabilir. Asıl görseller esas alınmalıdır.
+
+01 — Proyika halı ve koltuk yönetimi.png
+============================================================
+Merhaba, Benal
+
+14 Ekim Garsamba
+
+Yeni ips
+Gs
+
+Teslimata Hazir
+
+®
+
+Bugiiniin isleri
+Ayse Yilmaz
+
+Hall Vikama + 18 m?
+
+ Cankaya / Dikmen
+
+GY Mehmet Demir
+| Koltuk Yikama + 1 takim
+
+ Cankaya / Ayranct
+
+Yikamada
+
+12
+
+Bekleyen Tahsitat
+
+$8.400
+
+Tumiiné Gér >
+
+& 09:00
+
+© 14:30
+
+Tumiinii Gér >
+
+Yeni Siparis
+
+Miisteri Hizmet
+Miisteri
+
+& Ayse Yilmaz
+
+Bilge
+Q Gankaya / Dikmen
+
+Hizmet Tiirii
+
+& Koltuk
+
+Olgiiler
+En (mm) Boy (m)
+3,00
+
+Toplam Alan
+
+6 m?
+
+Birim Fiyat
++100
+
+Siparig Tutart
+
+© PROYIKA
+
+Koltuk Yikama Yonetimi
+
+#PR-1024
+
+Ayse Yilmaz
+@ Cankaya / Dikmen
+
+Siparis Bilgileri
+
+Siparis Durumu
+
+Siparig Alindi
+14 Ekim 2023 09:12
+
+Teslim Alind:
+14 Ekim 2023 11:30
+
+Kurutmada
+
+Teslimata Hazir
+
+Teslim Edildi
+
+rimlari « Temsili
+
+Benal
+
+Miisteri Hesabi
+
+Ayse Yilmaz
+AY y$
+
+2} Toplam isiem
+
+Tahsil Edilen
+
+Kalan Bakiye
+
+Siparig Gegmisi
+
+#PR-1024
+Hali Yikama + 6 m2
+14 Ekim 2023
+
++600
+
+Q #PR-0988
+KJ j Koltuk Yikama + 1 takim
+weet, 2 Ekim 2023
+
+| £1.800
+
+@ Cankaya / Dikmen
+
+2.400
+
+#1.800
+
+@ Tamamiandi
+
+02 — PROYİKA mobil sipariş ve fiyatlandırma.png
+============================================================
+PROYIKA — SIPARIS VE FIYATLANDIRMA
+
+< Yeni Siparis
+| 2,
+Miisteri Hizmet
+QQ Miisteri Adi Ayse Yilmaz
+
+Telefon Telefon numarasi
+
+&
+© Adres
+6
+
+Dikmen / Gankaya a
+
+16 Ekim 2026 &
+
+Randevu Tarihi
+
+© RandevuSaati 10:00 - 12:00 N;
+Hizmet Secimi
+
+Koltuk Yikama
+
+Tum hali tarlerinde Koltuk, gekyat, sandalye
+profesyonel yikama temizligi
+
+O
+
+Hali Yikama
+
+Adresten Alim v
+
+GB Testimat
+EB) not Zit: 8
+
+Hizmet Ekle
+
+< Hali Bilgileri <
+
+Hali Tari
+Makine Halist v
+En (m) Boy (m)
+2,00 3,00
+Adet
+2) 2
+TA Toptam (mi) 12 m?
+S _ BirimFiyat #100 / m?
+enociar #1.200
+Leke Notu
+Bir halida cay lekesi
+21/500
+
+Fotodraf Ekle
+
+BA Haliya ait fotograflari ekleyin
+(max 5 fotograf)
+
+| + Halt Ekle
+
+Tasarim taslagi + Fiyatlar ve miisteri bilgileri temsilidir
+
+Koltuk Bilgileri 3
+tL Model
+7 34+3+1+1 Takim v
+clit Berjer
+@2v @2v
+Kumag
+88 = Dokuma v
+Minder
+© Sabit v
+Leke Notu
+Kolgaklarda yogun kir
+23/500
+Ek Hizmet
+B 4 sandalye >
+Koltuk Takim (3+3+1+1) 2.400
+4 Sandalye +600
+S
+© Toplam #3.000
+
+Siparisi Kaydet
+
+03 — PROYIKA operasyon ve teslimat paneli.png
+============================================================
+PROYIKA — OPERASYON VE TESLIMAT
+
+PR Yl KA tes s he
+Hali & Koltuk Yikama Yénetimi
+
+= =a — ~«#PR-1024 3) 16 Ekim Cuma Mp 3 Adres + 7 Halt
+ay ; Sc]
+Is Takibi 16 Ekim 2026 v Ayse Yilmaz
+2hali + 12m? + 61.200
+Q Siparis veya miisteri ara
+& Ara © Mesaj A Misteri Bilgileri
+islem Siireci (3)
+Be Alinacak Yikamada Hazir i
+4 8 iv) 5 Teslim Alindi 09:30
+Kontrol Edildi 10:00 9 e
+#PR-1024 + Ayse Yilmaz > Yikamada 10:30
+hal + 12m? i
+© Yikamada Kurutmada — (1) Ayse Yilmaz
+ert youn ; 9 Dikmen + 16:00 - 17:00 >
+eee : Kalite Kontrol mee 2 halt + Tahsilat 61.200
+#PR-1025 * Mehmet Demir ifesliniatalelazi ou @ Eitkaya
+sro aLF NKR ee @ ilker + 17:00- 18:00 >
+Randevu: 14:30 Zhai « “Odendi
+2» Sorurnfit: Emre © 1430 Hali adedi dogrulandi
+Meveut lekeler kaydedildi e Can Yildiz
+#PR-1026 + Elif Kaya > © Paketleme tamamlandi 9 Ovecler + 18:00- 19:00 >
+hal + 15m? 2hali « Tahsilat £800
+pS urrepeds > Sonraki Asamaya Ge¢ 3
+& Sorumlu: Zeynep @ 1:5  Navigasyonu Ag
+ft a rate ( (O) BES SESCSNGI SY Teslimati Tamamla
+Ana Sayfa isler Takvim Diger
+
+Tasarim taslagi + Veriler temsilidir
+
+04 — PROYIKA müşteri ve tahsilat yönetimi.png
+============================================================
+PROYIKA — MUSTERI VE TAHSILAT
+
+sgh a iaetpe ~ cakae
+
+Ayse Yilmaz
+9 Dikmen / Cankaya
+
+AY
+
+Toplam islem denen Bakiye
+%4.200 3.000 #%1.200
+
+al iv) ©
+
+=] Siparisler
+
+Ba] Notlar © Adresler
+
+#PR-1024 + 16 Eki 2026
+
+4 Halt Yikama + 12 m? >
+%1.200 + Yikamada
+
+7 #PR-0988 + 02 Eki 2026
+t = =" Koltuk Yikama + 1 takim >
+“£3,000 + Tamamlandi
+{ E) Miisteri Notu
+= Gelmeden 30 dakika Gnce arayin.
+
++ Yeni Siparis
+
+Ayse Yilmaz
+© #Pr-1024
+
+AY
+
+Kalan Bakiye
+
+#1.200
+
+Tahsil Edilen Tutar
+
+% 700
+
+Odeme Yéntemi
+
+Tarih
+
+B16 Ekim 2026 v
+
+Agiklama
+
+Kismi 6deme alindi
+
+Onceki Bakiye 1.200
+Bu Odeme -+#700
+Yeni Bakiye #500
+
+Vazge¢ lati Kaydet
+
+Tasarim taslagj + Tiim veriler temsilidir
+
+Siparis Halt
+8 86 420 m?
+
+Koltuk Tahsilat
+F Aram © 468.400
+
+Hizmet Dagilimi
+
+Hal 62 siparis
+SED
+eB Koltuk 24 siparis
+aoe a
+Bekleyen Tahsilatlar
+AY _ Ayse Yilmaz #500
+cy Can Yildiz #800
+42, Diger Misteriler 7.100
+Toplam 48.400
+
+«4 Raporu Disa Aktar
+
+05 — PROYIKA yönetim paneli: genel bakış.png
+============================================================
+oe
+PROYIKA Q Siparis veya miisteri ara OBA
+
+anes
+
+Genel Bakis Genel Bakis } 14ekim 2026 v
+
+isletmenizin giinliik durumunu tek ekranda izleyin.
+
+Bugiinkii Siparis islemdeki Halt Bugiinkii Tahsilat Bekleyen Bakiye
+8 18 <3 126 m? S 12.400 G 48.400
+
++ %20 4 %12 4 %35 4 %8
+Randevular ;
+Dine Diine gore bre
+all Son 7 Giin — Tahsilat Tahsilat(t) ¥ & is Akist
+Finans
+20.000
+ALT Cb Alinacak 4>
+Raporlar 5.000 aon #13.000 12.400
+atoot Es re 9.400 saleo0 3 Yikamada 8>
+nel
+5.000 SB Kurutmada 6>
+0
+cum cmt Paz Pzt sal Gar fo) .
+Teslimata Hazir 5 >
+Bugiinin isleri Tiimiinii Gar > Q Hatirlatmalar
+Siparis Misteri Hizmet Randevu Durum Tutar
+Gh 3 teslimat bekliyor >
+#PR-1024 Ayse Yilmaz 2hali/12m? 10:00 @_ vikamada 61.200
+#PR-1025 Mehmet Demir Koltuk takimt 14:30 64) Randevu 3.000 (RN 2icdemeratibiyaptacak >
+deme takibi yapilacal
+
+Benal Arslanoglu
+tici #PR-1026 Elif Kaya 3 hal / 15 m? 16:00 © Teslimata Hazir 1.500
+
+06 — Proyika Sipariş ve Operasyon Paneli.png
+============================================================
+BA
+
+PROYIKA Q  Siparis veya miisteri ara
+
+Li
+Siparis ve Operasyon Yénetimi
+
+Genel Bakis
+Siparisler <> _ Timi Alinacak Yikamada Kurutmada Hazir
+Y 86 CB, 8 & 6 5
+Operasyon
+Tarih Araligi Hizmet Tard Sorumlu Personel Bolge
+Randevular (01.04.2024 - 30.04.2024 v Timi v & Timi v © Tami v
+Miisteriler
+- Yikamada
+Finans ‘ Siparis / Miisteri < Hizmet ¢ Durum $ Sorumlu $ Tutar =< #PR-1024 6
+i Ayse Yilmaz
+© Dikmen / Gankaya
+Raporlar a 2Hali «12 m? 6 Yikamada BA Benal 1.200 i
+e Yilmaz
+a 2 Hall © 12 m2
+‘sonel & dali Yikama Hizmeti
+#PR-1025 Ng
+Koltuk Takimt Randevu EM Emre 3.000
+OF MMehmet Demir 8 1.200
+Ayarlar
+oT Teslim Alindt 09:30
+D it kaya 3 Hall + 15 m? © Haz ZE Zeynep 1.500 3 Kontrol Edildi 10:00
+Yikamada 10:30 12.04.2024
+Kurutmada
+#PR-1027 : :
+can Vidz apeieem SEED GD eral E00 : Kalite Kontrol 2 a
+Teslimata Hazir
+oO Ne Kése Koltuk CB Alnacak EM Emre 62.200 : notes
+jeniz Acar
+
+B)_ Birhalida cay lekesi mevcut.
+
+Tsegim yapildr & PersonelAta J _DurumuGiincelle GH Etiket Yazdir r=syes | < |] > D>. Sonraki Asamaya Gee A Misteriye 8
+
+i+ Veriler temsilidi
+
+tax } Benal Arslanoglu
+
+07 — Proyika Finans ve Tahsilat Paneli.png
+============================================================
+PROYIKA Q Siparis veya miisteri ara cla
+
+aneli
+
+Finans ve Tahsilat
+6) Ekim 2026 v +. Gider Ekle
+Secili déneme ait Srnek kayitlar
+Hizmet Tutari Tahsil Edilen Bekleyen Bakiye Kaydedilen Gider
+
+E) ~76.800 3 £68.400 iC) 48.400 G #21.600
+
+Randevular
+Tahsilat Yéntemleri Gider Dagilimi
+Usteriler 2 Personel £12.00
+vt 30.000
+Fans O Yakit £4,000
+cot 24.400
+& — Temizlik Uriinteri 3.600
+o Diger 2.000
+Personel
+: Bekleyen Tahsilatlar Son Hareketler
+Ayarlar
+Misteri Siparis Toplam Odenen Bakiye islem nN +4700 14 Eki 2026
+Nakit » Ayse Yilmaz ese
+Ayse Yilmaz PR-1024 1.200 +700 #500 Tahsilat Ekle
+-#1.000 13 Eki 2026
+
+11:20
+
+Can Yildiz PR-1027 +800 £0 £800 Yakit Gideri a
+5 +#3.000 12 Eki 2026
+Diger Miisteriler = — 7.100 +0 £7.100 DP carte vatntamir 16:45
+
+ca) Benal Arslanoglu Toplam Bekleyen %8.400 , Raporu indir
+
+Ornek yénetim paneli + Veriler temstliir
+
+08 — Proyika halı takip mobil arayüzü.png
+============================================================
+9:41 GD ale
+
+Proyika Q
+
+HER HALININ
+
+BIR KIMLIGI OLSUN
+Hali ve déseme temizliginde
+
+her parga ayri takip edilir.
+
+© Hal Pasaportu
+
+HALI-024-01
+
+Ayse Yilmaz
+Miisteri
+
+Siparig PR-1024
+Siparis No
+
+& Tir Makine halist
+xX Oct 2x3m
+1B Alan: 6m
+
+@ Renk: Krem / Turuncu
+
+(5) en
+cy Etiketi Tara
+
+Ornek Etiket Gee lemler
+
+(© Her parga ayn takip edilr.
+
+ft 0 ?
+
+‘Ana Sayfa Siparisler Halilar
+
+Proyika
+
+€ Teslim Alma Kaydi
+
+Mevcut Durum
+
+Sagak aginmasi
+
+Yartik
+
+B
+‘Onceden olusmus leke
+Gl
+i)
+
+Not
+
+Sai kogede eski ay lekesi.
+
+(©) Fotograflar
+
+Arka
+
+2 hali teslim alindi
+Siparig PR-1024 kapsaminda
+
+Mobil tasarim Gnerisi + Temsili veriler
+
+9:41
+Proyika
+< Teslimat Dogrulama
+
+OQ. Ayse Yilmaz PR-1024
+ar
+
+ri Siparig No
+
+@ Siparisteki Pargalar
+
+HALI-024-01 - 6 m?
+
+Makine halist @ Taran
+Krem / Turuncu
+
+HALI-024-02 - 4 m* z
+Makine halist © Bekleniyor
+Gri / Bej
+
+1/2
+
+parga dogrulandi
+
+© ikinci hal tarayin
+
+Tim pargalar taranmadan teslimat tamamlanamaz.
+
+Etiketi Tara
+
+Y Teslimati Tamamla
+
+@ Eksik parca varsa teslimat kapanmaz.
+
+09 — Proyika saha operasyonu mobil konsepti.png
+============================================================
+(2)
+
+“Ayse Hanim, iki halt. Bi
+
+digeri ikiye iki metre. Cuma sabahi
+alinacak.”
+
+8
+3
+eS
+3a
+
+Bi control Et
+
+SAHADA DAHA AZ YAZ, DAHA COK is BITIR
+
+Proyika
+
+Hali ve Koltuk Yikama
+
+Proyika
+
+Hall ve Koltuk Yikama
+
+Akilli Gin Plan
+
+Randevulaninizi kolayca yénetin.
+
+Sesle Siparis
+
+Konusun, siparisi sizin igin anlayalim,
+
+16 Ekim Cuma
+(1) Op 09:00 + Dikmen
+é Halt alimi » 2 parca
+
+10:30 + Ovecler
+Koltuk yikama + 90 dk
+
+Dinleniyor...
+
+Konusmametni
+
+13:00 - ilker
+Halt teslimati + 3 parca
+
+Algil Bilgil
+Cree nee 11:30 randevusu 6nceki isle gakisiyor.
+
+Misteri: Ayse Hanim Onerilen saat: 12:30
+Halt: 2 adet
+Toplam: 10 m?
+Alim: Cuma sabahi Tahmini yok: 35 dk
+
+Yol siiresi harita baglantisiyla hesaplanir
+
+6 (ea &
+
+Kaydetmeden énce siz onaylarsiniz,
+© ky 7 camper Sparjer Mitre
+
+Mobil tasarim Gnerisi + Temsili veriler
+
+Proyika
+
+Hall ve Koltuk Yikama
+
+Cevrimdisi Calisma
+Baglanti olmasa bile isinize devam edin
+
+internet baglantisi yok
+Kayitlariniz telefonda giivenle saklaniyor.
+
+© Telefona Kaydedilenler
+
+te
+
+2 yeni siparis
+Misteri ve hizmet bilgileri
+
+Senkron bekliyor
+
+6 teslim alma fotografi
+Hali ve koltuk gérselleri
+
+Senkron bekliyor
+
+1 tahsilat kaydi
+
+deme bilgileri
+
+Senkron bekliyor
+
+Son Esitleme
+
+Baglanti geldiginde kayttlar esitlenir.
+Gakisan degisiklikler incelemeye alinir.
+
+Yeni Kayit Olustur
+
+& Simdi Esitle
+
+10 — Proyika: Koltuk ve Halı Kontrol Akışı.png
+============================================================
+—
+PROYIKA
+
+Koltuk On Kontrolii
+
+Temizlik éncesi mevcut durumu kaydedin
+
+Dokuma
+
+©) Bakim Etiketi © Fotograf Ekle
+
+Kontrol Adimlari
+@  Giziialanda renk testi
+@ Meveut hasar fotografi
+
+O Uygulama uygunlugu
+
+Not
+
+Sol koleakta renk acilmasi mevcut.
+
+31/500
+
+—
+PROYIKA
+
+Kuruma ve Son Kontrol
+
+Kurutma siirecini takip edin ve son kontrolii kaydedin
+
+Halt Takip No
+HALI-024-01
+
+Durum
+
+Gegen siire Kurutma stiresi
+
+© 05:20 ortam kosullarina gére
+
+degisiklik gésterebilir.
+Personel Kontrolii
+Kurutma ve son durum kontrol adimlarint isaretleyin.
+
+@ Yirzey kontrol edildi
+
+—
+
+() _ Taban ve kenarlar kontrol edildi
+
+Cy)
+
+© Paketlemeye uygun
+
+© Sire tek basina kuruluk onay1 degildir.
+
+Kontrol Fotograflari
+
+G Fotodraf Ekle (istege badli)
+
+KALITEYi HAFIZAYA BIRAKMA
+
+Mobil tasarim Gnerisi + Temsili veriler
+
+Once / Sonra Kaydi
+
+Ayni agidan cekilen fotograflarla sonucu kaydedin.
+
+cy
+
+7 Ayniagt kilavuzu
+L 4. aha tutarl karsilastiema igin ner
+
+islem Notu
+
+Genel temizlik tamamlandi, Eski renk kaybi
+devam ediyor.
+
+Paylasim Secenekleri
+Gérseller miisteri ile paylasilabilir
+
+Miisteriye génder
+Temizlik sonrast énizleme génderilir
+
+O Tanitimda kullanim izni
+
+Sadece izin verilirse kullanilabilir.
+
+@® Tanitim paylasim: ayrt izin gerektirir.
+
+11 — Proyika günlük işler ve toplu alım.png
+============================================================
+01 — GUNLUK iSLER VE TOPLU ALIM
+
+01 / Bugiin Ne Yapmaliyim? 02 / Apartmandan Toplu Alm 03 / Miisteriye Verilen Sézler
+
+9:41
+
+PROYIKA PROYIKA PROYIKA
+
+16 Ekim Cuma
+Bugiin Ne Yapmaliyim? (Or Zirve Apartmani
+
+Giniin islerini hizlica gézden gecir. em Dikmen / Cankaya
+
+Araca yiiklenmeyen - 3Daire ¢ 7 Halt
+
+CB 2hali
+
+Misteriye Verilen Sézler
+
+Miisterilere verdigimiz sézleri takip edelim.
+
+@) Yaklasan (5) Tamamlanan (12)
+
+Yiiklemeyi Kontrol Et > A Ayse Yilmaz + PR-1024 —Teslimat éncesi_ >
+
+Daireler Tiimiinii Se
+«0 & Gelmeden 30 dakika énce ara
+
+Yarin teslim edilecek (3) 16 Ekim Cuma
+
+3 siparis Daire 3 + Ayse Yilmaz Alinacak
+
+isleri Ag 2 hali + 10m? CO) Tamamtand:
+
+A Elif Kaya - pR-1026 TTesiimatplan) >
+
+Onay bekleyen Daire 8 + Can Yildiz
+
+2 ek islem 3 hal + 15 m?
+OnaylariGér >
+
+Cumartesi 12:00 éncesi teslim
+(3) 17 Ekim Cumartesi
+
+OC) Tamamlandi
+
+Daire 12 - Elif Kaya
+2 hali + 8m?
+
+Bugiin alinacak ddeme
+
+%4.800
+
+Alinacak
+B Can Yildiz « PR-1027 Karsaoneen >
+Tahsilat Listesi_ >
+
+& Zile basma, telefonla haber ver
+6) 16 &kim cuma
+
++ Hatirlatma Ekle
+a2 a ©
+
+Bugiin Siparisler
+
+@ Her dairenin hesabr ayri tutulur.
+
+Hazir bekleyen
+
+4 sipari
+pants, Teslimat Planla > @ Dire Ekte Alma Basla
+
+ft a
+
+Bugiin Siparisler
+
+Tasarimct referansi + Onerilen mobil ekranlar + Veriler temsilidir
+
+12 — Proyika: Araç, depo ve geciken işler.png
+============================================================
+02 — ARAG, DEPO VE GECIKEN iSLER
+
+04 / Arag Yiikleme Kontrolii
+
+PROYIKA
+
+Arag Yiikleme Kontrolii
+
+(B Dikmen = ilker > Ovecler
+
+5/7 parga yiklendi
+
+HALI-024-01 -™
+Qu Ayse Yilmaz @ Vilitenci
+HALI-026-02
+Qi Elif Kaya
+
+==
+
+HALI-027-01
+Can Yildiz
+
+Bu parca baska teslimat planinda,
+
+Rotayi Baslat
+
+05 / Raf ve Aski Konumu
+
+PROYIKA
+Raf ve Aski Konumu
+
+Q Halt kodunu ara veya tara
+
+HALI-024-01
+Ayse Yilmaz
+
+@Q _B Baliimii / Aski 12
+
+$$$ Kurutmada
+1°) Son giincelleme
+16 Ekim + 10:45 + Benal
+Yeni Boliim: c
+
+Yeni Konum: Raf 04
+
+D Hareket Gecmisi
+
+@ Her tasima islemiide konum kaydedilir.
+
+Tasarimci referansi * Onerilen mobil ekranlar  Veriler temsilidir
+
+06 / Bekleyen is Alarmi
+
+PROYIKA
+
+Bekleyen is Alarmi
+
+Oncelik: Yiiksek
+
+#PR-1026 + Elif Kaya
+
+©) Planlanan teslim: Yarin 10:00
+
+#PR-1019 + Deniz Acar
+
+6) Planlanan teslim: 18 Ekim 2024
+
+#PR-1024 + Ayse Yilmaz
+
+6) Planlanan teslim: 17 Ekim 2024
+
+13 — Proyika: yeniden işlem, stok ve bakım.png
+============================================================
+04 — YENIDEN iSLEM, STOK VEBAKIM
+
+-
+PROYIKA fa
+10 / Yeniden Yikama Kaydi
+
+(2) ilk Siparis: PR-0988
+
+HALI-988-02
+Elif Kaya
+
+Neden *
+
+Leke sikayeti
+
+Fotograt
+
+Fotograf Ekle
+
+Aciklama *
+Miisteri ayni bélgede iz kaldiginu bildirdi
+
+Ek ig Maliyet
+£180 £0
+
+Miigteriden Alinacak
+
+Sorumlu *
+
+Q Benal
+
+© Tekrar islem Ag
+
+© ikksipatis ve islem geemisi korunur.
+
+-
+PROYIKA Q
+
+<€ 11/Malzeme Stogu
+
+Koltuk Y Yeterli
+
+=»
+Sampuani
+Kalan8L + Altsinr SL
+
+a Girig / Cikig
+
+A  Azaldi
+
+Giris / Gikig
+
+=
+Hal
+Sampuani
+Kalan3L + Altsinir SL
+
+A Azaldi
+
+Ambalaj
+Poseti
+
+Kalan 40 adet + Alt sinir 50
+
+@B  Giris/cikis
+
+++ Stok Hareket
+
+© Miktarlar girilen stok hareketlerinden hesaplanwr.
+
+Tasarimci referansi ¢ Onerilen mobil ekrantar * Veriler temsilidir
+
+-
+PROYIKA Q
+
+12 / Makine ve Bakim
+
+Koltuk Yikama
+Makinesi 01
+
+@ Kullanimda
+
+Sonraki Kontrol:
+01 Kasim 2026
+
+4 ‘Son Bakim:
+
+01 Ekim 2026
+
+Bakim Kontrol Listesi
+
+Hortum ve baglantilar
+Filtre kontrolii
+
+Kablo ve gévde kontrolii
+
+Bakim Gegmisi
+
+A 01 Eki + Filtre bakimi tamamlandi
+
+& Bakim Kaydi Ekle
+
+© Ariza Bildir
+
+@ Lretici bakim talimatlan esas alinir.
+
+14 — PROYIKA ekipman hazırlık akışı.png
+============================================================
+PROYIKA
+YOLA GIKMADAN HAZIR Mi?
+
+ise zel ekipman listesi ¢ Ortak cihaz kontrolti « Eksik uyaris!
+
+PROYIKA
+
+03] / Gikis Kontrolit
+
+Mehmet Demir + 14:30
+Koltuk takimi + 4 sandalye
+
+PROYIKA
+
+01) / ise Ozel Hazirlik
+14:30 * Mehmet Demir
+Koltuk takimi + 4 sandalye
+
+B)_ isletmenin hizmet sablonundan
+A Eksik Ekipman
+
+Asagjidaki ekipmanlar heniiz yiklenmedi
+
+¢ Dar alan aparati
+9 RafB/Kutu 3
+
+Gerekli Ekipmanlar 4/6 kalem hazir
+
+ZZ Koltuk yikama makinesi
+
+Da Makine 01
+}égeme aparat
+
+Uzatma kablosu
+9 Raf A/Kutul
+
+& Kullanan:
+
+Ta Dar alan aparati Sear ae
+Senin ciksi :
+c —) Uzatma kablosu > Senin gikisin: 13:45
+
+(v} Cihaz Rezervasyonu
+
+Bu cihaz cikis saatine yetismiyor. Makine 02
+
+W Eksikleri Tamamla
+
+VY Hazirligi Tamamla
+
+Zemin koruyucu értii
+Makine 02
+
+@ Depoda « Kullanima uygun
+(©) Sonkontrok: Bugiin 09:00
+
+Temiz bez seti
+
+@  Listeyi kendi ekipmaniniza gore diizenleyin.
+
+(3) Makine 02 icin ayir
+© Ekipmanian Tara P
+
+&  Sorumluyu Ara A Esik kalemler gideriimeden hazirik tamamlanmaz.
+
+Listeyi Dizenle
+y @ _Konum ve durum, ekip kayitlarna dayanir.
+
+Mobil gelistirme énerisi + Temsili veriler
+
+15 — PROYIKA ev yerleşim hafızası.png
+============================================================
+EV YERLESIM HAFIZASI
+
+Hal hangi odadaydi? Minder hangi koltuga aitti?
+
+PROYIKA PROYIKA PROYIKA
+
+/ Oday! Kaydet / Koltuk Parga Eslestirme / Yerine Yerlestirme
+
+S Ayse Yilmaz * PR-1024 OQ
+
+@ Salon « Uclii Koltuk A @ Ayse Yilmaz
+
+| a | Alim kaydi Teslimat kontrolii
+
+shi
+
+a
+
+Hali dogru odada
+
+Yon: Koltuga karsidan bakis A: Oturum * S: Sirt Hali yoni dogrulandi
+HALI-024-01 + 2x3m i
+©& At~ Soloturum @ ‘ayeediici ([) 6 minder dogru yerinde
+
+Yon: Uzun kenar pencereye dogru 2/3 kontrol tamamlandi
+
+©) A2 > orta oturum @ ‘ayccdiici
+
+Not: Desenli ug balkon tarafinda
+Koltuk A minderlerini dogrul
+© AB - Sag oturum © Fotograf bekliyor ee ag eam
+@ Yalnizca gerekii alani cekin.
+
+© Parcalar fotograf ve uygun ¢ikanilabilr etiketle eslestiilir.
+
+© son kontrol personel tarefindan api
+
+Mobil tasarim énerisi + Fotograflar ve kayitlar temsillidir
+
+16 — Proyika halı ölçüm ve fiyatlandırma taslağı.png
+============================================================
+HALIYI GEK * OLGUYU DOGRULA « FiYATI GOR
+
+PROYIKA
+
+Kamerayla Halt Olciimii
+
+Dart késeyi ve referans kartin gésterin.
+
+Referans kartiyla dlciim
+
+ty _ Késeleri siiriikleyerek diizeltin,
+
+Tahmini En Tahmini Boy Hesaplanan Alan
+
+2,00 m 3,00 m 6,00 m?
+
+Gorsel Tir Tahmini
+
+Makine halisi
+©, Shaggy
+O El dokumast
+O Emin degilim
+
+(i) Lif icerigi fotograftan kesin belirlenemez.
+Daha dogru sonusg icin bakim etiketini kontrol edin.
+
+Bakim Etiketini Cek
+
+Olciiyii Diizenle
+
+Gelistirme taslagi  Olciiler ve fiyatlar rnektir
+
+Onaylanan Tir
+Makine halist
+
+Oleti
+
+2,00 x 3,00 m
+Alan
+
+6,00 m?
+
+Kayith Tarife 100 / m?
+Yikama Bedeli #600
+
+Ek Hizmet 0
+Toplam
+
+6B Fiyat, isletmenin kayith tarifesinden hesaplantr.
+
+Nihai ticret, teslimde yapilacak élciime gore
+farkliik gésterebilr
+
+Teklif Gonder
+
+17 — Proyika teklif ve onay ekranları.png
+============================================================
+03 — TEKLIF, FIYAT VE EK iSLEM ONAYI
+
+07 / Teklif Hazirla
+
+9:41
+
+< PROYIKA
+
+@ = Ayse Yilmaz
+@ #pr-1024
+
+Hizmet Kalemleri
+Hali Yikama
+D swine «= 1000
+
+RB 4 Sandalye 1600 tf
+
+Kalem Ekle @
+
+4adet x 150
+
+Ara Toplam
+
+indirim
+
+Teklif
+
+Gecerlilk: 3 giin
+
+(0) Onay Sonrasi
+
+Teklif, ayni kalemlerle siparige déniisiir.
+
+| @® Onizleme
+
+08 / Fiyat Alt Sinirt
+9:41
+
+<  PROYIKA
+
+#PR-1024
+
+Ayse Yilmaz
+
+S Tekilf Edilen Tutar $650
+
+afl) Tahmini Dogrudan Maliyet +700
+
+Teklif maliyetin £50 altinda
+
+Maliyet tahminini veya teklf tutanini kontrol edn.
+
+Maliyet Detay! (Dogrudan Maliyet)
+
+3 Yikama
+Ulasim
+Paketleme £30
+
+iscilik #150
+
+9 Fiyati Diizenle
+
+> Gerekgeyle Devam Et
+
+© sabit giderler ve vergi bu hesapta yoktur.
+
+Tasarimci referansi « Onerilen mobil ekranlar ¢ Veriler temsilidir
+
+09 / Ek islem Onayi
+
+9:41
+
+<  PROYIKA
+
+isle Sagak onarim
+S tk Ucret $250
+
+© islem éncesi miisteri onay! gerekir.
+
+© Onay Bekliyor
+
+Heniiz toplam tutara eklenmedi
+@ = Onay Tale!
+
+X_ Talebi iptal Et
+
+Miisterinin secenekleri:
+
+Y Onayla X Reddet
+
+18 — PROYIKA teklif ve otomatik takip.png
+============================================================
+02 — SEGILEBILIR TEKLIF VE OTOMATIK TAKiP
+
+9:41
+
+PROYIKA
+
+Hali ve Koltuk Yikama
+Teklifini Olustur —— misteriekran:
+Siparis No: TK-1042
+
+Ana Hizmet
++10 m?
+yy Halt Yikama + 10 m 1.000
+~/ Salon halist
+isteSe Bagh Hizmetler
+
+4 Sandalye Yikama
+
+Yemek masast sandalyeleri
+
+%600
+
+og Gift Kigilik Yatak Yikama gg
+
+Yatak ve baza
+
+Fiyat Ozeti
+Ana Hizmet %1.000
+Segilen Ek Hizmet %600
+
+Toplam 1.600
+
+@ Yalnizca sectiginiz hizmetler siparise eklenir.
+
+TeklifiOnayla >
+
+{ D Soru Sor }
+
+9:41
+
+PROYIKA
+
+Hali ve Koltuk Yikama
+
+Teklif Takibi isletme ekrant
+
+Bekleyen @) —Onaylanan Reddedilen
+
+Ayse Yilmaz + TK-1042
+1.600 « Yanit bekliyor
+(©) Gonderim: 16 Ekim 10:00
+
+Can Yildiz + TK-1043
+2.400 + Yanit bekliyor
+€) Génderim: 15 Ekim 14:00
+
+Elif Kaya * TK-1044
+#900 = Yanit bekliyor
+3) Génderim: 14 Ekim 11:00
+
+Bekleyen Teklif Tutari
+
+tl £4,900
+
+%& Takip KurallarmiAg >
+
+Mobil gelistirme taslagi  Fiyatlar ve kayitlar temsilidir.
+
+9:41
+
+PROYIKA
+
+Halt ve Koltuk Yikama
+
+Hatirlatma Kurallari
+
+Teklif Takibi
+
+Bekleyen tekfiere otomatik hatiatma génderir
+Hatirlatma Ayarlart
+© 1 Hatirlatma: 24 saat sonra
+© 2. Hatirlatma: 3 giin sonra
+
+© EnFazla 2 mesaj
+
+© Génderim Saatleri: 09:00 - 18:00
+
+Takibi Durdur
+
+FB Teklif onaylandi
+
+X _ Teklif reddedildi
+
+© Gecerlilik siiresi doldu
+LX. Misteriiletisim istemiyor
+
+Mesaj Onizleme
+
+(@)_ Methaba Ayge Hani, tekifinite igi
+sorunuz varsa yardimci olabiliiz
+
+By Kurallari Kaydet >
+
+© lletisim tercinleri ve kanal izinleri uygulanwr
+
+19 — Proyika mobil kazanç ve müşteri takibi.png
+============================================================
+HER iSiN KAZANCINI GOR, MUSTERiYi HABERDAR ET
+
+9:41
+
+FP Proyika
+
+isin Kazanci
+#PR-1024 * 2 Hali
+
+Hizmet Tutari
+
+2 adet hali temizleme hizmeti
+
+Dogrudan Maliyetler
+© Yikama / Fason
+Gs Ulagim
+
+GB Paketleme
+
+2 iscilik Pay
+
+Toplam Dogrudan Maliyet
+
+Py Katki Tutari
+4500
+
+@ Sabit gider ve vergi éncesi; net kar degildir.
+
+G Maliyetleri Diizenle
+
+9:41
+
+& Proyika
+
+Miusteri Takip Sayfasi
+
+Siparisinizi bu sayfadan
+takip edebilirsiniz.
+
+@ Uygulama indirmeden
+Merhaba Ayse Hanim
+
+Halilarinizin son durumu asagidadr.
+
+-| #PR-1024
+
+Re Kurutmada
+2 Hali Temizleme
+
+-
+
+Yikandi Kurutuluyor —Teslimat
+15 Ekim 16 Ekim 16 Ekim
+14:20 11:15 16:00-18:00
+
+Planlanan Teslimat
+16 Ekim + 16:00-18:00
+
+Saat degisirse bilgilendirilirsiniz.
+
+Kalan Odeme Siparig Tutari
+
+Dedisiklik Talep Et
+
+Mobil tasarim dnerisi + Temsili veriler
+
+9:41
+> Proyika
+
+Hizmet Sonrasi Takip
+#PR-1024 + @ Teslim edildi
+
+Hizmetiniz nasil gecti?
+
+Deneyiminizi bizimle paylasin.
+
+TAT SP Sai
+
+© Memnunum | Q) destek istiyorum
+
+Sorun Bildir
+Karsilastiginiz bir sorun varsa bizimle paylagin.
+
+@ Leke f{ Koku GB Teslimat ++ Diger
+
+Fotograf ekle
+
+Varsa sorunu gésteren fotograf ekleyin
+
+(2) Aciktama yazin
+
+ Destek Talebi Olustur
+
+@ Talebiniz siparis kaydinizla birlikte incelenir.
+
+20 — PROYIKA Vefa Kulübü mobil uygulama konsepti.png
+============================================================
+PROYIKA
+01 / Size Gzel
+
+Yeniden hos geldiniz, =~
+Ayse Hanim
+
+Vefa Uyesi
+
+3 tamamlanan siparis
+
+Ss jet: 12 Haziran 20
+
+@ Bir Sonraki Yikamada
+
+%10 indirim
+
+Hali ve koltuk yikamada
+
+6) Enfazla $300 + 30 Kasim 2026'ya kadar
+@_ Diger indirimlerle birlesmez
+
+Avantajimi Kullan >
+
+Size Ozel Kolaylik
+
+Onceki bilgilerinizi
+
+=] yeniden yazmayin
+Daha hizl randevu igin 6nceki
+siparis bilgilerinizi kullanin
+
+Son Siparisimi Ag
+
+PROYIKA VEFA KULUBU
+
+Eski musteriye 6zel avantajlar ve kolay tekrar siparis
+
+PROYIKA
+
+02 / Tekrar Siparis
+
+Ayni Hizmeti Yeniden Al
+
+Daha énce aldiginiz hizmeti kolayca secin
+ve yeni randevu talebinizi olusturun.
+
+Onceki Siparisiniz
+[fe 2 Halt * Toplam 10 m?
+1 Koltuk Takimi * 3+3+1+1
+
+Halilari ekle 10 m?
+Koltuk takimini ekle 3434141
+
+@ Olgii veya Parca Degistir
+
+Tercih Edilen Gin Giniim esnek v
+
+Giincel Halt Tarifesi $100 / m?
+
+1.000
+-#100
+
+4900
+
+ler teslim alimda k cil
+
+‘Ara Toplam
+Vefa indirimi
+
+Tahmini Toplam
+
+© cincel tate kant 3
+
+Randevu Talebi Olustur >
+
+Mobil tasarim nerisi » Kampanya kosullari ve fiyatlar drnektir
+
+PROYIKA
+03 / Vefa Gdiilleri
+
+Her Ziyaretiniz Degerli
+Bize ¢ giniz icin tesekkiir ederiz.
+Dien tercihiniz, size vel adiller kazandhnr
+
+3/5 siparis tamamlandi
+
+900
+
+Odiilliniize 2 siparig kaldt
+
+5. Siparig Sonrasi
+
+4250
+
+Hizmet Kuponu
+
+Sonraki sipariste gegerti
+En az 61.500 hizmet tutart
+Diizenlendikten sonra 90 giin gecerli
+
+Diger indirimlerle birlesmez
+
+Nasil Kazanilir?
+
+Tamamianan ve édenen her siparis bir damga
+kazandinw, iptal ve ticretsiz tekrar iglemler
+sayilmaz.
+
+(Oda Kosultarin Gér >
+
+Yeni Randevu Olustur >
+
+21 — PROYIKA hediye hizmet ve bakım hakları.png
+============================================================
+PROYIKA
+Temizlik Hediye Et
+
+Sevdiklerinize temiz ve konforlu yasam alanlari
+hediye edin.
+
+rend
+
+Koltuk yikama
+
+Kapsam
+3+3+1+1 takim + Standart kumas
+
+Fiyat
+
+Hediye Eden
+Ayse Yilmaz
+
+Hediye Alacak
+Elif Kaya
+
+Hizmet Bélgesi
+Gankaya
+
+Hediye Mesaj
+Yeni evinizde gille giile oturun!
+
+@ _hizmet aka + Sati atmdan tibaren 90 gin
++ Ek parcalar ayrica teklif edi.
+
+@ Odeme sonrasi hediye baglantisi olusur.
+
+01 — HEDIYE HiZMET VE BAKIM HAKLARI
+
+PROYIKA
+Hediye Hizmetim
+
+Size hediye edilen temizlik hizmetinizi
+kolayca kullanabilirsiniz.
+
+& Ayse Yilmaz tarafindan
+
+1 Koltuk Takimi Yikama
+
+BP gene. Gankaya
+
+& son Kullanim: 14 Ocak 2027
+
+£©) Randevunuzu Siz Secin
+Size uygun tarih ve saat araligini secin,
+ekibimiz sizinle iletisime gecsin.
+
+Tercih Edilen Gin
+
+© tarin secin
+Saat Aralig
+io) Saat araligi sein
+
+© Hizmet Adresi
+Adresinizi girin
+
+| ES) Kapsam ve Kosullar
+
+@ _Talep, isletme onayryla kesinlesir.
+
+Mobil gelistirme taslagh  Fiyatlar ve kayitlar temsilidir
+
+Bakim Ciizdanim
+
+Sahip oldugunuz bakim paketleriniz ve
+kullanim haklariniz,
+
+temiz, daha konforlu bir ev icin.
+
+© 16 Ekim 2026 - 15 Ekim 2027
+
+Ma
+
+Hizmet Haklarim
+
+Halt Yikama Kalan
+
+QO Toplam 40 m* + Kullanilan 20 m*
+
+Koltuk Yikama
+Toplam 1 takim « Kullanilan 0
+
+Son Kullarimlar
+
+16 Ekim 2026
+20 m? hali
+
+@ _ Haklar tamamlanan hizmetten sonra diiser.
+
+| ® _ Paket Kosullarin Gor
+
+22 — PROYIKA ilk ekranda evcil hayvan seçimi.png
+============================================================
+PROYIKA
+
+01 / Evcil Hayvan Bilgisi
+() PR-1024  Koltuk yikama
+Evde evcil hayvan var mi?
+
+YY Yok @ Bilinmiyor
+Hayvan Tiirdi
+Kedi Képek Diger
+
+Hayvan Sayis! Tiy Yogunlugu
+2 Fazla
+
+Bildirilen Durum
+Yiizeyde yogun tiiy
+idrar lekesi / kokusu
+(CD Diger kirlenme
+
+Etkilenen Bélge Sag oturum
+
+Onceki Miidahale _Bilinmiyor
+
+(6) Fotograf Ekle Bilgileri Kaydet
+
+EVCiL HAYVAN BiLGiSi VE MALZEME HAZIRLIGI
+
+PROYIKA
+
+02 / Malzeme Hazirligi
+
+Q Kontrol dnerisi
+
+Evcil hayvan kaydina gore
+& Temel Ekipman Kontrolii
+
+FF Tiiy toplama aparati @ Stokta
+
+A, Déseme vakum bash — @ Stokta
+
+(J & Avner seti Q@ Eksik
+
+& Uriin Degerlendirmesi
+
+Ly Kumasa uygun eke /
+koku driinii
+
+© Uriin segimi bektiyor
+
+©) Uygulama Oncesi Gerekli Kontroller
+
+Kumag ve bakim etiketi
+Uretici kullanim talimati
+() Gizli alanda uyumluluk testi
+
+@ Excil hayvan bilgisi tek basina tirin veya doz sectirmez.
+
+Eksikleri Listeye Ekle
+
+Mobil tasarim énerisi + Kayitlar ve stok miktarlari 6rnektir
+
+PROYIKA
+
+03 / Satin Alma Listesi
+
+(2) PR-1024 + Koltuk yikama
+
+Temin Edilecek Uriin ve Malzemeler
+
+Ayri bez seti Alinacak:
+SZ Meveut: 0 + ihtiyag: 1 set 1set
+
+inceleme
+
+Uriin: Heniiz segilmedi ities
+
+fa Leke / koku diriinii
+Miktar: Secim sonrasi
+
+© Miisteriye Sorulacak
+
++ Daha énce hangi iirtin uygulandi?
+*  Parfiimsiiz driin tercihi var mi?
+
+Bis Gini Notu
+
+Hayvanlar ¢alisma alanindan ayri tutulacak;
+yeniden giris iiriin talimatina gore bildirilecek
+
+Listeyi Kaydet
+
+| B) Hazirlik Notunu Ag
+
+23 — Arslanoğlu Temizlik mobil operasyonları.png
+============================================================
+Arslanoglu Temizlik
+
+Kasim 2026 v
+
+=) Fason Takip
+|
+
+Génderilen Fabrikada
+
+150 m? 45 m?
+
+Fabrikalar
+
+Dikmen Fabrikasi
+
+Génderilen Fabrikada
+
+100 m? 30 m?
+
+Cankaya Fabrikas!
+
+Génderilen Fabrikada
+
+50 m? 15 m?
+
+10:24
+
+9 48%100
+
+9 48%100 \
+Arslanoglu Temizlik
+
+€ Dikmen Fabrikasi
+Kasim 2026 v
+
+Génderilen Geri alinan Fabrikada
+
+100 m? 70 m? 30 m?
+
+Fabrika hesabi
+
+Yikama bedeli 4.000 TL
+
+Odenen 1.500 TL
+
+Son sevkiyat
+
+SV-024 + 5 Kasim
+6 halt - 30m?
+
+24 — Fason yıkama takip arayüzü.png
+============================================================
+Protakip | ©zellik énerisi
+
+Fason yikama takibi
+
+Merkez Yikama Fabrikas! Vv
+Fabrika fiyatlari
+
+Hali turu Yikama fiyati
+Makine halisi 40 TL/m?
+Shaggy 60 TL/m?2
+Bambu 80 TL/m?
+Son gonderim 5 Kasim 2026
+Makine halisi 30 m? x 40 TL 1.200 TL
+Shaggy 10 m? x 60 TL 600 TL
+
+| Fabrika hesabi
+G6énderilen 40 m2
+Yikama tutarl 1.800 TL
+
+Odenen 800 TL
+
+Odeme kaydet
+
+Ornek veriler - Arslanoglu Temizlik
+
+
