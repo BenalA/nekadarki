@@ -499,6 +499,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                 SecondaryButton("Örnek Verileri Yükle", Icons.Default.Restore, color = P.Text) { confirm = "sample" }
                 SecondaryButton("Tüm Verileri Sil", Icons.Default.DeleteForever, color = P.Red) { confirm = "clear" }
                 Note("Ekranlardaki isimler, tutarlar ve fiyatlar örnektir.", NoteKind.INFO)
+                Text("Uygulama sürümü: ${com.proyika.app.BuildConfig.VERSION_NAME}", color = P.Muted, fontSize = 12.sp)
             }
         }
     }

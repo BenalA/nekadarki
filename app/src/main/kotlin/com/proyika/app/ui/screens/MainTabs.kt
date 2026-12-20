@@ -433,7 +433,7 @@ fun MoreScreen(go: (String) -> Unit) {
             Entry("Ayarlar", "Tarife, personel, uyarı süreleri, veri", Icons.Default.Settings, Routes.SETTINGS),
         ),
     )
-    Screen(title = "Diğer", subtitle = "Tüm modüller") {
+    Screen(title = "Diğer", subtitle = "Tüm modüller • Sürüm ${com.proyika.app.BuildConfig.VERSION_NAME}") {
         groups.forEach { (title, entries) ->
             item { SectionTitle(title) }
             item {
