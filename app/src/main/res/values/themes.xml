@@ -1,9 +1,10 @@
 <resources>
     <style name="Theme.Proyika" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">#2B2D31</item>
+        <item name="android:statusBarColor">#F6F7F9</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">@color/proyika_bg</item>
     </style>
-    <color name="proyika_bg">#F5F5F7</color>
+    <color name="proyika_bg">#F6F7F9</color>
     <color name="proyika_orange">#F26B1D</color>
-    <color name="proyika_dark">#2B2D31</color>
+    <color name="proyika_dark">#1F2128</color>
 </resources>

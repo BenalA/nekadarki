@@ -11,6 +11,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -39,86 +47,145 @@ fun HomeScreen(go: (String) -> Unit) {
 
     Screen(
         title = "Proyika",
-        subtitle = "Halı ve Koltuk Yıkama",
+        subtitle = Format.dayTitle(today),
         actions = {
             IconButton(onClick = { go(Routes.ALARMS) }) {
-                BadgedBox(badge = { if (alarms.isNotEmpty()) androidx.compose.material3.Badge { Text("${alarms.size}") } }) {
-                    Icon(Icons.Default.Notifications, "Uyarılar")
+                BadgedBox(badge = { if (alarms.isNotEmpty()) androidx.compose.material3.Badge(containerColor = P.Orange) { Text("${alarms.size}") } }) {
+                    Icon(Icons.Default.NotificationsNone, "Uyarılar")
                 }
             }
         },
     ) {
+        // Karşılama kartı
         item {
-            Column {
-                Text(Format.dayTitle(today), color = P.Muted)
-                Text("Merhaba, ${d.settings.userName}", style = MaterialTheme.typography.headlineSmall)
-                Text("Günün işlerini hızlıca gözden geçir.", color = P.Muted)
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+                    .background(Brush.linearGradient(listOf(P.Orange, Color(0xFFFF8A3D))))
+                    .padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text("Merhaba, ${d.settings.userName}", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    "Bugün ${t.todayJobs.size} iş planlı • ${t.ready} sipariş teslimata hazır",
+                    color = Color.White.copy(alpha = 0.9f), fontSize = 13.sp,
+                )
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HeroChip("Yeni Sipariş", Icons.Default.Add, Modifier.weight(1f)) { go(Routes.newOrder()) }
+                    HeroChip("Sesle", Icons.Default.Mic, Modifier.weight(0.7f)) { go(Routes.VOICE) }
+                }
             }
         }
+        // Özet
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatTile("Yeni Sipariş", "${t.newOrders}", Icons.AutoMirrored.Filled.Assignment, P.Blue, P.BlueSoft, Modifier.weight(1f)) { go(Routes.ORDERS) }
+                StatTile("Yeni sipariş", "${t.newOrders}", Icons.AutoMirrored.Filled.Assignment, P.Blue, P.BlueSoft, Modifier.weight(1f)) { go(Routes.ORDERS) }
                 StatTile("Yıkamada", "${t.washing}", Icons.Default.WaterDrop, P.Orange, P.OrangeSoft, Modifier.weight(1f)) { go(Routes.ORDERS) }
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatTile("Teslimata Hazır", "${t.ready}", Icons.Default.LocalShipping, P.Green, P.GreenSoft, Modifier.weight(1f)) { go(Routes.ORDERS) }
-                StatTile("Bekleyen Tahsilat", Format.money(t.pendingBalance), Icons.Default.AccountBalanceWallet, P.Red, P.RedSoft, Modifier.weight(1f)) { go(Routes.FINANCE) }
+                StatTile("Teslimata hazır", "${t.ready}", Icons.Default.LocalShipping, P.Green, P.GreenSoft, Modifier.weight(1f)) { go(Routes.ORDERS) }
+                StatTile("Bekleyen tahsilat", Format.money(t.pendingBalance), Icons.Default.AccountBalanceWallet, P.Red, P.RedSoft, Modifier.weight(1f)) { go(Routes.FINANCE) }
             }
         }
+        // Hızlı işlemler
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PrimaryButton("Yeni Sipariş", Icons.Default.Add, modifier = Modifier.weight(1f)) { go(Routes.newOrder()) }
-                SecondaryButton("Sesle", Icons.Default.Mic, modifier = Modifier.weight(0.6f)) { go(Routes.VOICE) }
-            }
-        }
-        if (unsynced > 0) item {
-            Note("$unsynced değişiklik telefonda kayıtlı, sunucuyla eşitlenmeyi bekliyor.", NoteKind.INFO)
-        }
-        item { TodoCard("Araca yüklenmeyen", "${t.notLoaded} parça", Icons.Default.LocalShipping, "Yüklemeyi Kontrol Et") { go(Routes.LOADING) } }
-        item { TodoCard("Yarın teslim edilecek", "${t.tomorrowDeliveries} sipariş", Icons.AutoMirrored.Filled.Assignment, "Gün Planını Aç") { go(Routes.DAY_PLAN) } }
-        item { TodoCard("Onay bekleyen", "${t.pendingApprovals} ek işlem", Icons.Default.PendingActions, "Onayları Gör") { go(Routes.ALARMS) } }
-        item { TodoCard("Bugün alınacak ödeme", Format.money(t.collectToday), Icons.Default.Payments, "Tahsilat Listesi") { go(Routes.FINANCE) } }
-        item { TodoCard("Hazır bekleyen (teslimat planı yok)", "${t.readyWaiting} sipariş", Icons.Default.Inventory2, "Teslimat Planla") { go(Routes.ORDERS) } }
-        if (dueQuotes > 0) item { TodoCard("Hatırlatma zamanı gelen teklif", "$dueQuotes teklif", Icons.Default.NotificationsActive, "Teklif Takibi") { go(Routes.QUOTES) } }
-
-        item {
-            SectionCard("Bugünün İşleri", Icons.Default.Today, trailing = { TextButton(onClick = { go(Routes.DAY_PLAN) }) { Text("Tümünü Gör", color = P.Orange) } }) {
-                if (t.todayJobs.isEmpty()) Empty("Bugün planlı randevu yok.")
-                t.todayJobs.forEach { e ->
-                    val c = d.customer(e.order.customerId)
-                    ListRow(
-                        title = c?.name ?: e.order.code,
-                        subtitle = "${if (e.isDelivery) "Teslimat" else "Alım"} • ${orderSummary(e.order)}\n${d.addressOf(e.order)} • ${e.slot.label}",
-                        leading = if (e.order.items.any { it.kind == ItemKind.KOLTUK }) Icons.Default.Chair else Icons.Default.Texture,
-                        trailing = { StatusBadge(e.order.status) },
-                        onClick = { go(Routes.order(e.order.id)) },
-                    )
-                }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                QuickAction("Gün Planı", Icons.Default.Route) { go(Routes.DAY_PLAN) }
+                QuickAction("Ölçüm", Icons.Default.Straighten) { go(Routes.MEASURE) }
+                QuickAction("Teklif", Icons.Default.RequestQuote) { go(Routes.QUOTES) }
+                QuickAction("Finans", Icons.Default.BarChart) { go(Routes.FINANCE) }
             }
         }
         if (alarms.isNotEmpty()) item {
-            SectionCard("Bekleyen İş Alarmı", Icons.Default.Warning, onClick = { go(Routes.ALARMS) }) {
-                alarms.take(3).forEach { a -> Text("• ${orderLine(d, a.order)}: ${a.reason}", fontSize = 13.sp) }
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(P.RedSoft).clickable { go(Routes.ALARMS) }.padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Default.Warning, null, tint = P.Red, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("${alarms.map { it.order.id }.distinct().size} iş dikkat bekliyor", fontWeight = FontWeight.SemiBold, color = P.Red, fontSize = 14.sp)
+                    Text(alarms.first().let { "${it.order.code}: ${it.reason}" }, color = P.Text, fontSize = 12.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                Icon(Icons.Default.ChevronRight, null, tint = P.Red)
             }
         }
+        // Yapılacaklar
+        item {
+            SectionCard("Bugün ne yapmalıyım?", Icons.Default.Checklist) {
+                TodoRow("Araca yüklenmeyen", "${t.notLoaded} parça", Icons.Default.LocalShipping, t.notLoaded > 0) { go(Routes.LOADING) }
+                TodoRow("Yarın teslim edilecek", "${t.tomorrowDeliveries} sipariş", Icons.Default.Event, t.tomorrowDeliveries > 0) { go(Routes.DAY_PLAN) }
+                TodoRow("Onay bekleyen ek işlem", "${t.pendingApprovals}", Icons.Default.PendingActions, t.pendingApprovals > 0) { go(Routes.ALARMS) }
+                TodoRow("Bugün alınacak ödeme", Format.money(t.collectToday), Icons.Default.Payments, t.collectToday > 0) { go(Routes.FINANCE) }
+                TodoRow("Hazır, teslimat planı yok", "${t.readyWaiting} sipariş", Icons.Default.Inventory2, t.readyWaiting > 0) { go(Routes.ORDERS) }
+                if (dueQuotes > 0) TodoRow("Hatırlatma zamanı gelen teklif", "$dueQuotes", Icons.Default.NotificationsActive, true) { go(Routes.QUOTES) }
+            }
+        }
+        // Bugünün işleri
+        item { SectionTitle("Bugünün işleri", "Tümünü gör") { go(Routes.DAY_PLAN) } }
+        if (t.todayJobs.isEmpty()) item { SectionCard { Empty("Bugün planlı randevu yok.") } }
+        t.todayJobs.forEach { e ->
+            item {
+                val c = d.customer(e.order.customerId)
+                SectionCard(onClick = { go(Routes.order(e.order.id)) }) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconBubble(kindIcon(e.order), size = 44.dp)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(c?.name ?: e.order.code, fontWeight = FontWeight.SemiBold, fontSize = 14.5.sp)
+                            Text("${if (e.isDelivery) "Teslimat" else "Alım"} • ${orderSummary(e.order)}", color = P.Muted, fontSize = 12.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(d.addressOf(e.order), color = P.Muted, fontSize = 12.5.sp, maxLines = 1)
+                        }
+                        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(TimeSlot.hm(e.slot.startMin), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                            StatusBadge(e.order.status)
+                        }
+                    }
+                }
+            }
+        }
+        if (unsynced > 0) item { Note("$unsynced değişiklik telefonda kayıtlı, sunucuyla eşitlenmeyi bekliyor.", NoteKind.INFO) }
     }
 }
 
 @Composable
-private fun TodoCard(label: String, value: String, icon: androidx.compose.ui.graphics.vector.ImageVector, action: String, onClick: () -> Unit) {
-    SectionCard(onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, null, tint = P.Dark, modifier = Modifier.size(28.dp))
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(label, color = P.Muted, fontSize = 13.sp)
-                Text(value, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-            }
-            Button(onClick = onClick, colors = ButtonDefaults.buttonColors(containerColor = P.Orange), contentPadding = PaddingValues(horizontal = 12.dp)) {
-                Text(action, fontSize = 13.sp)
-            }
+private fun HeroChip(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, onClick: () -> Unit) {
+    Row(
+        modifier.clip(RoundedCornerShape(14.dp)).background(Color.White).clickable(onClick = onClick).padding(vertical = 11.dp),
+        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = P.Orange, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(text, color = P.Orange, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+    }
+}
+
+@Composable
+private fun QuickAction(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+    Column(
+        Modifier.width(78.dp).clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.size(54.dp).softCard(shape = RoundedCornerShape(18.dp)), contentAlignment = Alignment.Center) {
+            Icon(icon, null, tint = P.Orange, modifier = Modifier.size(24.dp))
         }
+        Spacer(Modifier.height(6.dp))
+        Text(label, fontSize = 12.sp, color = P.Text, fontWeight = FontWeight.Medium)
+    }
+}
+
+@Composable
+private fun TodoRow(label: String, value: String, icon: androidx.compose.ui.graphics.vector.ImageVector, active: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconBubble(icon, if (active) P.Orange else P.Grey, if (active) P.OrangeSoft else P.GreySoft, 34.dp)
+        Spacer(Modifier.width(12.dp))
+        Text(label, fontSize = 14.sp, modifier = Modifier.weight(1f), color = if (active) P.Text else P.Muted)
+        Text(value, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = if (active) P.Text else P.Grey)
+        Icon(Icons.Default.ChevronRight, null, tint = P.Grey, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -156,10 +223,13 @@ fun OrdersScreen(go: (String) -> Unit) {
     Screen(
         title = "İş Takibi",
         actions = {
-            IconButton(onClick = { go(Routes.QUOTES) }) { Icon(Icons.Default.RequestQuote, "Teklifler") }
             IconButton(onClick = { Device.shareFile(context, "proyika-siparisler.csv", Ledger.exportCsv(d), "text/csv") }) { Icon(Icons.Default.FileDownload, "Dışa aktar") }
+            IconButton(onClick = { go(Routes.newOrder()) }) {
+                Box(Modifier.size(36.dp).clip(CircleShape).background(P.Orange), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Default.Add, "Yeni sipariş", tint = Color.White, modifier = Modifier.size(22.dp))
+                }
+            }
         },
-        bottomBar = { BottomActions { PrimaryButton("Yeni Sipariş", Icons.Default.Add) { go(Routes.newOrder()) } } },
     ) {
         item { Field("Sipariş veya müşteri ara", query, { query = it }) }
         item {
@@ -170,7 +240,7 @@ fun OrdersScreen(go: (String) -> Unit) {
             }
         }
         item { Segmented(OrderFilter.entries, filter, { it.label }) { filter = it } }
-        item { Select("Sorumlu Personel", assignee, listOf("Tümü") + d.settings.staff, { it }) { assignee = it } }
+        item { Segmented(listOf("Tümü") + d.settings.staff, assignee, { if (it == "Tümü") "Tüm personel" else it }) { assignee = it } }
         if (list.isEmpty()) item { Empty("Bu filtrede sipariş yok.") }
         items(list, key = { it.id }) { o -> OrderCard(d, o) { go(Routes.order(o.id)) } }
     }
@@ -179,27 +249,23 @@ fun OrdersScreen(go: (String) -> Unit) {
 @Composable
 fun OrderCard(d: AppData, o: Order, onClick: () -> Unit) {
     val c = d.customer(o.customerId)
+    val photo = d.pieces.firstOrNull { it.orderId == o.id && it.photo != null }?.photo
     SectionCard(onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(52.dp)) {
-                val photo = d.pieces.firstOrNull { it.orderId == o.id && it.photo != null }?.photo
-                PhotoThumb(photo, 52.dp, kindIcon(o))
-            }
+            PhotoThumb(photo, 50.dp, kindIcon(o))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text("#${o.code} • ${c?.name ?: "—"}", fontWeight = FontWeight.Bold)
-                Text(orderSummary(o), color = P.Muted, fontSize = 13.sp)
-                Spacer(Modifier.height(4.dp))
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    StatusBadge(o.status)
-                    if (o.unitLabel != null) Badge(o.unitLabel!!, P.Muted, P.GreySoft)
-                }
+                Text(c?.name ?: "—", fontWeight = FontWeight.SemiBold, fontSize = 14.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("#${o.code} • ${orderSummary(o)}", color = P.Muted, fontSize = 12.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(Format.money(Ledger.orderTotal(d, o)), fontWeight = FontWeight.Bold)
-                if (o.assignee.isNotBlank()) Text(o.assignee, fontSize = 12.sp, color = P.Muted)
-                (o.pickup ?: o.delivery)?.let { Text(TimeSlot.hm(it.startMin), fontSize = 12.sp, color = P.Muted) }
-            }
+            Text(Format.money(Ledger.orderTotal(d, o)), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            StatusBadge(o.status)
+            if (o.unitLabel != null) Badge(o.unitLabel!!, P.Muted, P.GreySoft)
+            Spacer(Modifier.weight(1f))
+            val meta = listOfNotNull(o.assignee.ifBlank { null }, (o.pickup ?: o.delivery)?.let { TimeSlot.hm(it.startMin) }).joinToString(" • ")
+            if (meta.isNotBlank()) Text(meta, fontSize = 12.sp, color = P.Muted)
         }
     }
 }
@@ -344,22 +410,22 @@ fun MoreScreen(go: (String) -> Unit) {
         "Saha" to listOf(
             Entry("Akıllı Gün Planı", "Randevular, çakışma uyarısı, rota", Icons.Default.Route, Routes.DAY_PLAN),
             Entry("Sesle Sipariş", "Konuşun, taslağı onaylayın", Icons.Default.Mic, Routes.VOICE),
-            Entry("Kamerayla Halı Ölçümü", "Referans kartıyla ölçü ve fiyat", Icons.Default.Straighten, Routes.MEASURE),
-            Entry("Apartmandan Toplu Alım", "Her dairenin hesabı ayrı", Icons.Default.Apartment, Routes.BUILDINGS),
-            Entry("Müşteriye Verilen Sözler", "Arama, saat ve teslimat sözleri", Icons.Default.Handshake, Routes.PROMISES),
-            Entry("Çevrimdışı Çalışma", "${d.changes.count { !it.synced }} kayıt senkron bekliyor", Icons.Default.CloudOff, Routes.SYNC),
+            Entry("Halı Ölçümü", "Referans kartıyla ölçü ve fiyat", Icons.Default.Straighten, Routes.MEASURE),
+            Entry("Toplu Alım", "Her dairenin hesabı ayrı", Icons.Default.Apartment, Routes.BUILDINGS),
+            Entry("Verilen Sözler", "Arama, saat ve teslimat sözleri", Icons.Default.Handshake, Routes.PROMISES),
+            Entry("Çevrimdışı", "${d.changes.count { !it.synced }} kayıt senkron bekliyor", Icons.Default.CloudOff, Routes.SYNC),
         ),
         "Operasyon" to listOf(
-            Entry("Araç Yükleme Kontrolü", "Rotaya göre parça yükleme", Icons.Default.LocalShipping, Routes.LOADING),
-            Entry("Raf ve Askı Konumu", "Depo konumu ve hareket geçmişi", Icons.Default.Warehouse, Routes.STORAGE),
-            Entry("Bekleyen İş Alarmı", "Geciken ve onay bekleyen işler", Icons.Default.Alarm, Routes.ALARMS),
+            Entry("Araç Yükleme", "Rotaya göre parça yükleme", Icons.Default.LocalShipping, Routes.LOADING),
+            Entry("Raf ve Askı", "Depo konumu ve hareket geçmişi", Icons.Default.Warehouse, Routes.STORAGE),
+            Entry("İş Alarmları", "Geciken ve onay bekleyen işler", Icons.Default.Alarm, Routes.ALARMS),
             Entry("Malzeme Stoğu", "Giriş/çıkış, alt sınır uyarısı", Icons.Default.Inventory2, Routes.STOCK),
             Entry("Makine ve Bakım", "Bakım takvimi, arıza kaydı", Icons.Default.Build, Routes.MACHINES),
-            Entry("Fason Yıkama Takibi", "Fabrika m², sevkiyat, borç", Icons.Default.Factory, Routes.FASON),
+            Entry("Fason Takip", "Fabrika m², sevkiyat, borç", Icons.Default.Factory, Routes.FASON),
         ),
         "Satış ve Finans" to listOf(
             Entry("Teklifler", "Kalemli teklif, onay, otomatik takip", Icons.Default.RequestQuote, Routes.QUOTES),
-            Entry("Finans ve Tahsilat", "Tahsilat, gider, katkı, rapor", Icons.Default.BarChart, Routes.FINANCE),
+            Entry("Finans", "Tahsilat, gider, katkı, rapor", Icons.Default.BarChart, Routes.FINANCE),
             Entry("Hediye Hizmet", "Temizlik hediye et, hediye kodları", Icons.Default.CardGiftcard, Routes.GIFTS),
             Entry("Destek Talepleri", "Hizmet sonrası sorun bildirimleri", Icons.Default.SupportAgent, Routes.TICKETS),
         ),
@@ -367,18 +433,31 @@ fun MoreScreen(go: (String) -> Unit) {
             Entry("Ayarlar", "Tarife, personel, uyarı süreleri, veri", Icons.Default.Settings, Routes.SETTINGS),
         ),
     )
-    Screen(title = "Diğer") {
+    Screen(title = "Diğer", subtitle = "Tüm modüller") {
         groups.forEach { (title, entries) ->
-            item { Text(title, style = MaterialTheme.typography.titleMedium, color = P.Muted) }
+            item { SectionTitle(title) }
             item {
-                SectionCard {
-                    entries.forEachIndexed { i, e ->
-                        if (i > 0) Divider()
-                        ListRow(e.title, e.sub, leading = e.icon, onClick = { go(e.route) })
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    entries.chunked(3).forEach { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            row.forEach { e -> ModuleTile(e.title, e.icon, Modifier.weight(1f)) { go(e.route) } }
+                            repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ModuleTile(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, onClick: () -> Unit) {
+    Column(
+        modifier.height(104.dp).softCard().clickable(onClick = onClick).padding(12.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
+    ) {
+        IconBubble(icon, size = 38.dp)
+        Text(title, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 15.sp)
     }
 }
 

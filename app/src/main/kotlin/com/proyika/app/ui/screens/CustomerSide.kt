@@ -289,7 +289,7 @@ fun WalletScreen(customerId: String, onBack: () -> Unit, onBook: () -> Unit) {
                             Column(Modifier.weight(1f)) {
                                 Text("${e.kind.label} Yıkama", fontWeight = FontWeight.Bold)
                                 Text("Toplam ${Format.number(e.total)} ${e.unit.label} • Kullanılan ${Format.number(e.used)}", color = P.Muted, fontSize = 13.sp)
-                                LinearProgressIndicator(progress = { if (e.total == 0.0) 0f else (e.used / e.total).toFloat() }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp), color = P.Orange, trackColor = P.GreySoft)
+                                LinearProgressIndicator(progress = { if (e.total == 0.0) 0f else (e.used / e.total).toFloat() }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp), color = P.Orange, trackColor = P.GreySoft, gapSize = 0.dp, drawStopIndicator = {})
                             }
                             Spacer(Modifier.width(12.dp))
                             Column(horizontalAlignment = Alignment.End) {

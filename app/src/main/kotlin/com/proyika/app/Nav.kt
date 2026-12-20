@@ -1,7 +1,25 @@
 package com.proyika.app
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Groups
@@ -9,9 +27,6 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -105,21 +120,7 @@ fun AppNav() {
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
-        bottomBar = {
-            if (showTabs) NavigationBar(containerColor = Color.White) {
-                tabs.forEach { t ->
-                    NavigationBarItem(
-                        selected = current == t.route,
-                        onClick = { nav.goTab(t.route) },
-                        icon = { Icon(t.icon, t.label) },
-                        label = { Text(t.label) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = P.Orange, selectedTextColor = P.Orange, indicatorColor = P.OrangeSoft,
-                        ),
-                    )
-                }
-            }
-        },
+        bottomBar = { if (showTabs) TabBar(current) { nav.goTab(it) } },
     ) { inner ->
         NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.padding(bottom = inner.calculateBottomPadding())) {
             composable(Routes.HOME) { HomeScreen(go) }
@@ -171,6 +172,38 @@ fun AppNav() {
             composable(Routes.GIFTS) { GiftsScreen(back) }
             composable(Routes.TICKETS) { TicketsScreen(go, back) }
             composable(Routes.SETTINGS) { SettingsScreen(back) }
+        }
+    }
+}
+
+/** Alt menü: dört sekme + ortada yükseltilmiş turuncu "Tara" düğmesi. */
+@Composable
+private fun TabBar(current: String?, onSelect: (String) -> Unit) {
+    Surface(color = Color.White, shadowElevation = 16.dp) {
+        Row(
+            Modifier.fillMaxWidth().navigationBarsPadding().height(64.dp).padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            tabs.forEach { t ->
+                val on = current == t.route
+                if (t.route == Routes.SCAN) {
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                        Box(
+                            Modifier.size(52.dp).shadow(8.dp, CircleShape, spotColor = P.Orange).clip(CircleShape).background(P.Orange)
+                                .clickable { onSelect(t.route) },
+                            contentAlignment = Alignment.Center,
+                        ) { Icon(t.icon, t.label, tint = Color.White, modifier = Modifier.size(26.dp)) }
+                    }
+                } else {
+                    Column(
+                        Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { onSelect(t.route) }.padding(vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Icon(t.icon, t.label, tint = if (on) P.Orange else P.Grey, modifier = Modifier.size(24.dp))
+                        Text(t.label, fontSize = 11.sp, color = if (on) P.Orange else P.Muted, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
+                    }
+                }
+            }
         }
     }
 }
